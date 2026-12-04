@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enceintes DIY 5.1–7.2.4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work : rapport de faisabilité, sobre et dense, à la manière d'un bulletin économique
+   IDEA le bulletin de banque centrale : conclusion en tête, un graphique principal, colonne de chiffres réglée
+   PICTURE barres empilées du coût total par configuration (enceintes DIY + AVR/décodeur), gamme et variante au choix
+   COLOUR blanc, encre #14161a, sarcelle profonde #0b5d63 pour la part DIY, gris pour l'AVR ; nuit #0d1416
+   TYPE Libre Caslon Text pour les titres + Inter pour le texte
+   LAYOUT titre en travers ; deux tiers graphique, un tiers colonne de chiffres ; pile sous 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#5b6268,#9aa6a8);--rule:light-dark(#d9dddf,#26343a);--teal:light-dark(#0b5d63,#4fb3b9);--avr:light-dark(#b9c2c6,#4a5a60);--soft:light-dark(#eef4f4,#132024)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,48px);margin:0 0 14px;max-width:30ch}
+.lede{font-size:17px;max-width:70ch;margin:0 0 28px;color:var(--ink)}
+.lede b{color:var(--teal)}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);border-top:2px solid var(--ink);padding-top:20px}
+.chart h2{font-size:21px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:16px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.seg button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.rows{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) 78px;align-items:center;gap:10px;font-size:14px}
+.row .c{font-weight:600}
+.bar{display:flex;height:26px;background:var(--soft);border-radius:3px;overflow:hidden}
+.bar span{display:block;height:100%;transition:width .45s ease}
+.bar .k{background:var(--teal)}
+.bar .a{background:var(--avr)}
+.row .t{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.facts{border-left:1px solid var(--rule);padding-left:clamp(16px,2vw,28px)}
+.facts h2{font-size:19px;margin:0 0 10px}
+.fact{border-top:1px solid var(--rule);padding:12px 0}
+.fact .n{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(24px,2.6vw,30px);font-weight:700;color:var(--teal);white-space:nowrap}
+.fact p{margin:2px 0 0;font-size:14px}
+nav.toc{position:sticky;top:0;z-index:2;background:var(--bg);border-block:1px solid var(--rule);display:flex;gap:4px 18px;overflow-x:auto;padding:10px max(5vw,16px);font-size:14px;white-space:nowrap}
+nav.toc a{color:var(--ink);text-decoration:none;flex:none;padding:4px 0}
+nav.toc a:hover{color:var(--teal);text-decoration:underline}
+@media(max-width:900px){nav.toc{position:static;flex-wrap:wrap;white-space:normal}}
+article{max-width:860px;margin:0 auto}
+article h2{font-size:clamp(24px,2.8vw,32px);margin:48px 0 12px;padding-top:16px;border-top:2px solid var(--ink)}
+article h3{font-size:20px;margin:32px 0 8px}
+article p,article li{max-width:72ch;overflow-wrap:anywhere}
+article a{color:var(--teal);overflow-wrap:anywhere}
+article hr{border:0;border-top:1px solid var(--rule);margin:32px 0}
+article code{font-size:14px;background:var(--soft);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+article em{color:var(--mute)}
+article strong{color:var(--ink)}
+.scroll{overflow-x:auto;margin:16px 0 22px;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+footer{color:var(--mute);font-size:13px;border-top:1px solid var(--rule)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.facts{border-left:0;padding-left:0}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.row{grid-template-columns:44px minmax(0,1fr) 66px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.bar span{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<h1>Enceintes home-cinéma DIY : faisables, mais l'économie dépend du format et du nombre de canaux</h1>
+<p class="lede">Un amateur outillé peut construire tout le système, du 5.1 au 7.2.4. Il reste deux limites. Le décodage <b>Dolby Atmos et DTS:X</b> demande un ampli A/V ou un processeur du commerce. Face au commerce, le DIY gagne surtout <b>sur les colonnes et les grands systèmes</b> ; en entrée de gamme, il ne gagne rien. Ce rapport ne recommande aucune des trois orientations.</p>
+<div class="top">
+<section class="chart" aria-labelledby="ch">
+<h2 id="ch">Avec un AVR neuf, le coût double du 5.1 au 7.2.4 : chaque canal ajoute des enceintes et fait monter la classe d'AVR</h2>
+<p class="sub">Coût complet par configuration, en euros TTC. Base : bibliothèques en conception propre, niveau salon, hauteurs en applique, kit de mesure inclus. Source : modèle S1 v2.</p>
+<div class="ctrl">
+<div class="seg" role="group" aria-label="Gamme" id="g"><button data-v="eco">Éco</button><button data-v="med">Médian</button><button data-v="amb">Ambitieux</button></div>
+<div class="seg" role="group" aria-label="Variante" id="v"><button data-v="B_neuf">B + AVR neuf</button><button data-v="B_occ">B + AVR occasion</button><button data-v="A">A préamplifié</button></div>
+</div>
+<div class="rows" id="rows"></div>
+<div class="legend"><span><i style="background:var(--teal)"></i>Enceintes, caissons et électronique DIY</span><span><i style="background:var(--avr)"></i>AVR ou décodeur du commerce</span></div>
+<p class="note" id="nt"></p>
+</section>
+<aside class="facts" aria-label="Chiffres clés">
+<h2>Ce qui fait le prix</h2>
+<div class="fact"><div class="n">+77 à +103 %</div><p><b>Nombre de canaux</b> : du 5.1 au 7.2.4, avec la classe d'AVR qu'il impose.</p></div>
+<div class="fact"><div class="n">+47 à +54 %</div><p><b>Gamme des haut-parleurs</b> des satellites, de médiane à ambitieuse.</p></div>
+<div class="fact"><div class="n">+14 à +74 %</div><p><b>Niveau de référence</b> cinéma au lieu du niveau salon, en gamme médiane.</p></div>
+<div class="fact"><div class="n">&lt; 10 %</div><p>Chacun : finition, pose des hauteurs, achats hors UE, gammes mixtes.</p></div>
+</aside>
+</div>
+</div>
+</header>
+<nav class="toc" aria-label="Sections"><a href="#0-synthese">0. Synthèse</a><a href="#1-roles-des-enceintes-et-dispositions">1. Rôles des enceintes et dispositions</a><a href="#2-construire-une-enceinte">2. Construire une enceinte</a><a href="#3-lelectronique-expliquee">3. L'électronique expliquée</a><a href="#4-faisabilite-par-branche">4. Faisabilité par branche</a><a href="#5-marche-et-diy-a-format-egal">5. Marché et DIY, à format égal</a><a href="#6-couts-complets">6. Coûts complets</a><a href="#7-sensibilite-leviers-scenario-optimise-evolution">7. Sensibilité, leviers, scénario optimisé, évolution</a><a href="#8-ou-economiser-ou-ne-pas-economiser-risques">8. Où économiser, où ne pas économiser, risques</a><a href="#9-points-ouverts-et-livrets-techniques">9. Points ouverts et livrets techniques</a><a href="#annexe-a-application-des-decisions-d1-a-d20">Annexe A. Application des décisions D1 à D20</a><a href="#annexe-b-index-des-rapports-de-letude">Annexe B. Index des rapports de l'étude</a><a href="#annexe-c-sources-primaires-principales">Annexe C. Sources primaires principales</a></nav>
+<main class="band"><article>
+<p><em>Rapport final de l'étude de faisabilité. Rédigé le 4 décembre 2026 par un expert indépendant. Prix en euros TTC, marché France/UE, relevés en novembre-décembre 2026. Toute valeur non relevée porte la mention <strong>estimation</strong>. Les références entre crochets renvoient aux rapports de l'étude ; leur index figure en annexe B : par exemple [R3 §4] pour le rapport R3, section 4. Les montants viennent du modèle de coûts S1 v2 et de son fichier <code>S1v2-modele-couts.csv</code> ; S1 v1 est caduc. Conformément au cadrage (règle 4), <strong>le rapport ne recommande aucune des trois orientations</strong> : il en expose les compromis.</em></p>
+<p>Les trois orientations comparées :</p>
+<ol>
+<li><strong>Kit PC</strong> : un 5.1 ou un 7.1 de bureau, actif, écouté en champ proche (branche A).</li>
+<li><strong>Préamplifié</strong> : enceintes actives de salon, alimentées par un décodeur du commerce (branche A).</li>
+<li><strong>Kit passif + AVR</strong> : enceintes passives DIY branchées sur un amplificateur audio-vidéo du commerce (branche B).</li>
+</ol>
+<hr />
+<h2 id="0-synthese">0. Synthèse</h2>
+<p><strong>Faisabilité.</strong> Les trois orientations sont faisables par un amateur outillé, mais elles n'exigent ni le même travail ni les mêmes compétences.</p>
+<ul>
+<li><strong>Ce que le DIY ne peut pas fournir.</strong> Le décodage Dolby Atmos et DTS:X demande des licences : aucune électronique DIY ne le fait. Dès qu'il faut décoder un flux de film, il faut un AVR ou un processeur du commerce, neuf ou d'occasion [R3 §5 ; R4 §2.6].</li>
+<li><strong>Ce que le DIY fait bien</strong> : les coffrets, les filtres passifs, l'assemblage de modules d'amplification, et la mesure.</li>
+<li><strong>Ce qui ne rapporte rien</strong> : concevoir et faire fabriquer ses propres circuits imprimés. Une carte TPA3255 faite maison revient à 28-36 € par lot de 10 (<strong>estimation</strong>, hors 40-150 h de conception), autant qu'une carte finie à 24-42 € [R4 §1.4].</li>
+</ul>
+<p><strong>Coûts</strong> (base : bibliothèques en conception propre, niveau salon, hauteurs en applique, kit de mesure complet à 318,90 €, sauf l'A-PC : UMIK-1 seul à 109 €) [S1v2 §3] :</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Kit B seul</th>
+<th>B + AVR neuf</th>
+<th>B + AVR occasion</th>
+<th>Branche A (préamplifié)</th>
+<th>A-PC (bureau)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1 éco / méd. / amb.</td>
+<td>1 636 / 2 862 / 5 884 €</td>
+<td>2 135 / 3 511 / 7 933 €</td>
+<td>1 843 / 3 289 / 6 919 €</td>
+<td>2 168 / 4 298 / 9 287 €</td>
+<td>570 / 1 002 / 2 630 €</td>
+</tr>
+<tr>
+<td>7.2.4 éco / méd. / amb.</td>
+<td>2 679 / 4 893 / 10 355 €</td>
+<td>4 327 / 7 091 / 14 055 €</td>
+<td>3 379 / 5 702 / 12 065 €</td>
+<td>3 723 / 6 709 / 15 544 €</td>
+<td>— (pas d'Atmos)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Trois paramètres dominent le coût</strong> [S1v2 §5] :</p>
+<ol>
+<li>le <strong>nombre de canaux</strong>, et avec lui la classe d'AVR. Passer de 5.1 à 7.2.4 double à peu près le total en éco et en médian (+102-103 %), +77 % en ambitieux ;</li>
+<li>la <strong>gamme de haut-parleurs</strong> des satellites : +47 à +54 % si on la monte en ambitieux ;</li>
+<li>le <strong>niveau d'écoute visé</strong> : passer au niveau de référence coûte +14 à +74 % en médian, et jusqu'à +120 % en 5.1 éco.</li>
+</ol>
+<p>La finition (placage : +8 %), le mode de pose des hauteurs, le sourcing hors UE et la stratégie mixte de gammes (D8) pèsent chacun moins de 10 %.</p>
+<p><strong>DIY ou commerce, à format égal</strong> (enceintes et caissons seuls, §5). En gamme médiane, le DIY se situe entre −18 et +11 % du commerce en bibliothèques et entre −28 et −8 % en colonnes en conception propre ; en conception publiée, entre −3 et +29 % et entre −20 et +1 %. En gamme économique, il est <strong>toujours plus cher</strong> que Polk XT (+33 à +94 %) ; face à Klipsch R, il va de −22 à +43 %. En ambitieux, il est 16 à 40 % moins cher que KEF R Meta, mais 4 à 64 % plus cher que Focal Aria Evo X [S1v2 §6.2 ; CSV]. Dans un scénario optimisé, avec le même AVR d'occasion des deux côtés, l'écart va de −2 à −31 % en conception propre et de −29 à +8 % en conception publiée [S1v2 §7]. R6 pose quatre conditions pour qu'un DIY approche le haut de gamme [R6 §7] :</p>
+<ul>
+<li>reproduire à l'identique une conception publiée et mesurée ;</li>
+<li>choisir le bon niveau de gamme (avantage nul ou négatif sous ≈ 300 €/paire) ;</li>
+<li>vérifier par une mesure ;</li>
+<li>accepter les compromis non acoustiques : finition, garantie, revente, temps (D19).</li>
+</ul>
+<p>Les écarts « conception propre » ne remplissent pas la première condition : ils reposent sur des archétypes non validés [S1v2, Hypothèses n° 1].</p>
+<p>Le temps de construction va de <strong>≈ 15-30 h</strong> (A-PC) et <strong>≈ 60 h</strong> (reproduction d'un kit 5.1 médian) à <strong>≈ 160 h</strong> (7.2.4 en conception propre), plus 25-45 h en branche A [S1v2 §9].</p>
+<p><strong>Les compromis par orientation</strong></p>
+<ul>
+<li><strong>Kit PC</strong> : le budget est le plus faible (570-2 630 €) ; pas de 230 V en éco et en médian (blocs 24 V externes), mais une alimentation secteur open frame en ambitieux. Pas d'Atmos ; la chaîne logicielle (Equalizer APO) n'a jamais été validée publiquement ; au bas de la gamme, le commerce (Logitech Z906, 250-380 €) est moins cher.</li>
+<li><strong>Préamplifié</strong> : c'est l'orientation qui offre le plus de réglages : filtrage actif, égalisation par voie, un ampli par voie. C'est aussi ce qui demande le plus de compétences : DSP, alimentations, et souvent le 230 V. Son coût va de −15 à +28 % de celui de la branche B avec AVR neuf.</li>
+<li><strong>Kit passif + AVR</strong> : c'est l'orientation la plus documentée ; l'AVR se revend, pas les enceintes DIY. L'AVR, qui pèse ≈ 19 à 42 % du total en éco et en médian, fixe le plafond des canaux et de la correction de pièce. Le filtre passif doit être réussi du premier coup, ou retouché au fer à souder.</li>
+</ul>
+<hr />
+<h2 id="1-roles-des-enceintes-et-dispositions">1. Rôles des enceintes et dispositions</h2>
+<h3 id="11-qui-fait-quoi">1.1 Qui fait quoi</h3>
+<p>Un système home-cinéma combine des <strong>canaux</strong> : chacun reçoit son propre signal [R1 §1].</p>
+<ul>
+<li><strong>Frontales gauche et droite (L/R)</strong> : la musique, les effets latéraux de l'écran, une grande part de la bande-son.</li>
+<li><strong>Centrale (C)</strong> : les <strong>dialogues</strong> : elle en porte environ 60 à 80 % (ordre de grandeur) [R1 §3.1]. C'est l'enceinte la plus importante, et ici la plus contrainte, puisqu'elle se place sous une TV posée sur un meuble (D4).</li>
+<li><strong>Surround, puis arrières (surround back)</strong> : l'ambiance et les déplacements autour de l'auditeur.</li>
+<li><strong>Hauteurs</strong> : la couche verticale de l'Atmos et du DTS:X (pluie, survols).</li>
+<li><strong>Caisson(s) de basses</strong> : deux rôles distincts.</li>
+<li><strong>Le canal LFE</strong>, ou « .1 ». C'est une piste d'effets graves limitée à 120 Hz et mixée 10 dB plus fort que les autres canaux.</li>
+<li><strong>Le grave des autres canaux.</strong> L'AVR le retire des petites enceintes, au-dessous d'environ 80 Hz, et l'envoie au caisson : c'est la <strong>gestion des graves</strong> (<em>bass management</em>). C'est elle qui autorise des satellites compacts [R1 §5].</li>
+</ul>
+<p>La notation « 7.2.4 » se lit ainsi : 7 canaux au niveau de l'oreille, 2 caissons, 4 hauteurs.</p>
+<p><strong>Homogénéité de timbre.</strong> Les enceintes avant doivent avoir le même « timbre », c'est-à-dire la même couleur sonore. Un son qui passe de L à C puis à R ne doit pas changer de caractère. En pratique : même tweeter et même famille de boomer sur L/C/R, et de préférence sur tout le système [R1 §4]. En DIY, l'homogénéité est facile à obtenir, ce qui n'est pas toujours le cas en panachant du commerce.</p>
+<h3 id="12-angles-de-placement-recommandations-dolby-et-itu">1.2 Angles de placement (recommandations Dolby et ITU)</h3>
+<p>Angles mesurés depuis le point d'écoute principal, 0° étant l'écran [R1 §2 ; Dolby, guides de configuration 5.1.2 à 9.1.6 ; ITU-R BS.775-3].</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Canal</th>
+<th>Angle horizontal</th>
+<th>Hauteur</th>
+<th>Remarque</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Centrale</td>
+<td>0°</td>
+<td>oreille, ou juste sous l'écran</td>
+<td>inclinée vers l'oreille si elle est basse (D4)</td>
+</tr>
+<tr>
+<td>Frontales L/R</td>
+<td>22-30°</td>
+<td>oreille (≈ 1,0-1,2 m)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Surround (5.x)</td>
+<td>110-120°</td>
+<td>oreille, ou un peu au-dessus</td>
+<td>sur les côtés ou légèrement en arrière</td>
+</tr>
+<tr>
+<td>Surround (7.x)</td>
+<td>90-110°</td>
+<td>idem</td>
+<td>sur les côtés</td>
+</tr>
+<tr>
+<td>Arrières (7.x)</td>
+<td>135-150°</td>
+<td>idem</td>
+<td>demande ≈ 1 m derrière le canapé, d'où l'hypothèse ouverte de D3</td>
+</tr>
+<tr>
+<td>Hauteur avant (top front)</td>
+<td>≈ 45° d'élévation (30-55°)</td>
+<td>plafond, ou mur avant en haut</td>
+<td>alignée sur L/R</td>
+</tr>
+<tr>
+<td>Hauteur milieu (top middle, x.1.2)</td>
+<td>≈ 80° (65-100°)</td>
+<td>plafond, au-dessus du point d'écoute</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Hauteur arrière (top rear)</td>
+<td>≈ 135°</td>
+<td>plafond</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Up-firing (module tourné vers le plafond)</td>
+<td>—</td>
+<td>posé sur L/R</td>
+<td>plafond plat de 2,3 à 4,3 m, réfléchissant ; à ≥ 0,9 m de l'auditeur</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le DTS:X s'adapte à la disposition réelle des enceintes, alors que l'Atmos suppose les positions Dolby. Les deux tolèrent des écarts modérés.</p>
+<p><strong>Pièce type (D1)</strong> : 25 m², 5,5 × 4,5 m, plafond à 2,50 m [C3 §1.1]. On peut y installer un 5.1 comme un 7.1. Le 7.x suppose de l'espace derrière le canapé, donnée inconnue à ce stade (D3) : le rapport chiffre donc les deux cas.</p>
+<h3 id="13-caissons-combien-et-ou">1.3 Caissons : combien et où</h3>
+<p>La pièce domine le grave. Sous environ 200 Hz, les <strong>modes propres</strong> de la pièce créent des bosses et des creux de ±10-15 dB selon la place de l'auditeur. L'étude de Welti (Harman) montre que <strong>2 caissons placés au milieu de murs opposés</strong> égalisent presque aussi bien que 4 caissons, pour plusieurs places [R1 §7.1 ; harman.com/Documents/multsubs.pdf]. Ajouter un second caisson sert donc d'abord à <strong>l'homogénéité entre les places</strong>, plus qu'au niveau sonore. Un caisson supplémentaire coûte ≈ 805 € en médian [S1v2 §5.2].</p>
+<h3 id="14-niveaux-decoute-d5">1.4 Niveaux d'écoute (D5)</h3>
+<ul>
+<li><strong>Niveau de référence cinéma</strong> : 105 dB crête par canal et 115 dB sur le LFE.</li>
+<li><strong>Niveau salon</strong> : 10 à 15 dB de moins. 10 dB de moins correspond à une puissance divisée par dix.</li>
+</ul>
+<p>Le niveau salon suffit à la quasi-totalité des usages domestiques. Même à ce niveau, les satellites éco et médian à un seul boomer saturent en débattement vers 80 Hz (86-90 dB crête à 3 m) : le modèle les coupe à 100-120 Hz (0 €), ce qui suppose des caissons bien placés [C4 §5.1 ; S1v2 §1.1]. Le niveau de référence change la nature du projet : 2 boomers par canal, 150 à 350 W par canal, au moins 2 gros caissons reflex [C4 §2-5]. Le rapport présente les deux, la base de coût étant le niveau salon.</p>
+<hr />
+<h2 id="2-construire-une-enceinte">2. Construire une enceinte</h2>
+<h3 id="21-les-etapes">2.1 Les étapes</h3>
+<ol>
+<li><strong>Choisir les haut-parleurs (HP)</strong> d'après leurs <strong>paramètres Thiele-Small</strong>. Ce sont une dizaine de grandeurs publiées par le fabricant : la fréquence de résonance (Fs), l'amortissement (Qts), le volume équivalent (Vas), le débattement maximal (Xmax), etc. Elles permettent de prévoir le grave d'un boomer dans un coffret donné [R2 §1].</li>
+<li><strong>Choisir la charge</strong>, c'est-à-dire la façon dont le coffret travaille [R2 §2] :
+   - <strong>le clos</strong> est une boîte étanche : grave plus court mais propre, et peu sensible aux erreurs de calcul ;
+   - <strong>le bass-reflex</strong> ajoute un évent accordé : environ une demi-octave de grave en plus à volume égal, mais un réglage plus pointu.</li>
+<li><strong>Simuler</strong> : WinISD (gratuit) pour le grave, VituixCAD (gratuit) pour la réponse complète, le filtre et la directivité [R2 §5].</li>
+<li><strong>Construire le coffret</strong> [R2 §3 ; C3 §4] :
+   - MDF de 18-19 mm pour les satellites, 22-25 mm ou renforts internes pour les caissons ;
+   - assemblage collé et vissé, renforts, matériau amortissant ;
+   - découpes des HP à la défonceuse.</li>
+<li><strong>Mesurer, puis mettre au point le filtre</strong> (voir §3).</li>
+<li><strong>Finir</strong> : peinture, vinyle ou placage (D14 ; §8).</li>
+</ol>
+<h3 id="22-le-piege-du-baffle-step">2.2 Le piège du <em>baffle step</em></h3>
+<p>Une enceinte rayonne dans tout l'espace dans le grave, mais seulement vers l'avant dans l'aigu. Sans correction, le grave paraît donc 6 dB trop faible. La correction (<em>baffle step compensation</em>) se fait dans le filtre et coûte environ 4 à 6 dB de sensibilité. Résultat : <strong>les archétypes éco et médian atteignent 83,5-85 dB/2,83 V/m réels</strong>, et non 87-90 dB comme on le lit souvent [C4 §2]. C'est sans conséquence au niveau salon, mais cela pèse lourd au niveau de référence.</p>
+<h3 id="23-la-centrale-sous-la-tv-d4">2.3 La centrale sous la TV (D4)</h3>
+<p>Trois solutions, toutes avec un compromis [C4 §3] :</p>
+<ul>
+<li><strong>La MTM couchée</strong> (2 boomers de part et d'autre d'un tweeter, posée horizontalement). C'est la plus compacte, de 103 à 232 €. Hors de l'axe, les deux boomers interfèrent (<em>lobing</em>) : −7 à −15 dB vers 2,5 kHz pour les places latérales.</li>
+<li><strong>La 3 voies à médium vertical</strong>, qui supprime presque ce défaut. C'est la centrale de base de S1 v2 dans les trois gammes : 225 / 443 / 1 134 € en conception propre, 331 / 614 / 1 749 € en publiée [S1v2 §2] ; la MTM y figure comme levier à −152 € [S1v2 §5.2].</li>
+<li><strong>Le coaxial</strong> (tweeter au centre du boomer), de 75 à 430 €.</li>
+</ul>
+<p>Le facteur limitant est la <strong>hauteur libre sous l'écran</strong>.</p>
+<p><strong>Un point de sécurité électrique.</strong> Deux HP de 4 Ω en parallèle font tomber l'impédance vers <strong>2 Ω</strong>, sous le minimum de 4 Ω des AVR relevés [C4 §2.2]. La centrale médiane du modèle est <strong>limite à ≈ 3,15 Ω</strong> [S1v2 §1.3] ; la colonne et la centrale ambitieuses descendent à 3,2 et 3,4 Ω. Sur Denon, il faut alors activer le réglage « 4 ohms », qui réduit la puissance disponible (sans chiffre publié) [C4 §2.2 ; C2 §5.1].</p>
+<h3 id="24-conception-propre-ou-publiee-d7-gammes-mixtes-d8">2.4 Conception propre ou publiée (D7), gammes mixtes (D8)</h3>
+<ul>
+<li><strong>La conception publiée</strong> (Troels Gravesen, kits Lautsprechershop, Jantzen) apporte un filtre déjà mesuré et validé. Elle majore le kit de <strong>+10 à +27 %</strong> selon la configuration, car les kits incluent des composants de filtre souvent haut de gamme [S1v2 §3.4 ; CSV].</li>
+<li><strong>La conception propre</strong> est moins chère. Mais elle demande d'apprendre la mesure et VituixCAD, et elle n'est validée que par vos propres mesures. En kit seul, elle coûte 195 / 461 / 1 279 € de moins en 5.1 et 340 / 901 / 2 461 € de moins en 7.2.4 (éco / médian / ambitieux) [S1v2 §3.4].</li>
+<li><strong>La stratégie mixte de gammes (D8)</strong> : L/C/R en médian, surround et hauteurs en éco, soit −257 € (5.1.2) à −514 € (7.2.4) face au tout médian [S1v2 §5.2, levier 14]. L'homogénéité de timbre reste à vérifier par la mesure [S1v2 §7].</li>
+</ul>
+<p>Exemple, en 5.1 médian (kit seul) : bibliothèque propre 2 862 €, bibliothèque publiée 3 323 €, colonne propre 3 086 €, colonne publiée 3 304 € [S1v2 §3.4].</p>
+<h3 id="25-colonnes-ou-bibliotheques-d6">2.5 Colonnes ou bibliothèques (D6)</h3>
+<p>Avec la gestion des graves (coupure à 80 Hz, ou 100-120 Hz pour les satellites éco et médian, §1.4), une bibliothèque de 15-20 L rend le même service qu'une colonne. La colonne n'apporte de la dynamique qu'au niveau de référence, ou en écoute stéréo sans caisson.</p>
+<p>Dans le commerce, une colonne coûte 2,1 à 2,8 fois la bibliothèque de la même gamme ; en DIY, 1,0 à 1,5 fois selon S1 v2 (1,0 à 1,9 selon C1) [S1v2 §6.2 ; C1 §6.1]. Passer aux colonnes ajoute +5 à +9 % au kit en éco et en médian, +14 à +24 % en ambitieux [S1v2 §3.4 ; CSV].</p>
+<p>C'est pour cette raison que <strong>l'avantage DIY est le plus net en colonnes</strong>.</p>
+<h3 id="26-outils-et-mesure-d12">2.6 Outils et mesure (D12)</h3>
+<p>Le kit de mesure complet coûte 318,90 € [S1v2 §1.1] :</p>
+<ul>
+<li><strong>micro UMIK-1</strong> (109 €), pour la réponse au point d'écoute ;</li>
+<li><strong>DATS V3</strong> (159,90 €, derniers exemplaires chez Audiophonics, revérifié le 04/12/2026), qui mesure l'impédance et les paramètres Thiele-Small réels des HP ;</li>
+<li>un LCR-mètre (≈ 30 €) et un pied de micro (≈ 20 €), <strong>estimations</strong> ;</li>
+<li>le logiciel gratuit <strong>REW</strong>.</li>
+</ul>
+<p>Le kit réduit (UMIK-1 seul, sans DATS, LCR-mètre ni pied) économise 210 € [S1v2 §5.2]. Il convient à la reproduction d'un kit publié, beaucoup moins à une conception propre.</p>
+<hr />
+<h2 id="3-lelectronique-expliquee">3. L'électronique expliquée</h2>
+<p>Cette section explique chaque bloc de la chaîne pour un non-électronicien. Pour chacun, elle indique s'il vaut mieux le faire, l'acheter ou le récupérer, et le niveau de compétence requis [R3 ; R4].</p>
+<h3 id="31-la-chaine-du-film-au-haut-parleur">3.1 La chaîne, du film au haut-parleur</h3>
+<p><strong>Source</strong> (lecteur, box, PC) → <strong>décodeur</strong> (transforme le flux Dolby/DTS en canaux séparés) → <strong>traitement</strong> (gestion des graves, retards, correction de pièce) → <strong>filtrage</strong> (répartit les fréquences entre tweeter et boomer) → <strong>amplification</strong> → <strong>haut-parleurs</strong>.</p>
+<p>Un AVR regroupe tout, sauf les HP. En branche B, le filtre est <strong>passif</strong> : il se trouve dans l'enceinte, entre l'ampli et les HP. En branche A, le filtre est <strong>actif</strong> : un DSP le réalise avant des amplificateurs dédiés à chaque voie.</p>
+<h3 id="32-filtre-passif">3.2 Filtre passif</h3>
+<p><strong>Ce que c'est.</strong> C'est un petit circuit de bobines (selfs), de condensateurs et de résistances placé dans l'enceinte. Les bobines laissent passer le grave vers le boomer, les condensateurs l'aigu vers le tweeter. Il compte <strong>6 à 25 composants</strong> selon la complexité [R3 §1.5].</p>
+<p><strong>Coût</strong> : 12-60 € pour un satellite, 50-250 € pour un 3 voies [R8 §2].</p>
+<p><strong>Le défaut.</strong> Chaque correction après mesure demande de changer une pièce.</p>
+<p><strong>Faire, acheter ou récupérer</strong> : <strong>faire</strong> (soudure simple, ou bornes à vis) [R4 §2.1].
+<strong>Compétence</strong> : faible pour un kit publié ; moyenne à élevée pour en concevoir un, puisqu'il faut mesurer et utiliser VituixCAD.</p>
+<h3 id="33-amplificateur">3.3 Amplificateur</h3>
+<p><strong>Ce que c'est.</strong> L'ampli transforme le signal (environ 1 V, presque sans courant) en puissance capable de déplacer une membrane. Les amplis modernes de <strong>classe D</strong> commutent à très haute fréquence : ils sont compacts et chauffent peu. Les familles courantes [R3 §3.2 ; R8 §6.1] :</p>
+<ul>
+<li><strong>TPA3116</strong>, 2 × 50 W, 8-27 € ;</li>
+<li><strong>TPA3255</strong>, 2 × 160-300 W, 50-125 € ;</li>
+<li><strong>Wondom GAB8</strong>, 10 canaux avec entrée USB 7.1, <strong>79 €</strong>, derniers exemplaires ; ventilateur nécessaire pour les crêtes (inclusion à vérifier), alimentation 15-30 V non fournie [S2 V1 ; S1v2 §3.7] ;</li>
+<li><strong>Hypex NC252MP</strong>, module avec alimentation secteur intégrée (230 V à câbler), <strong>259,95 €</strong> TTC [S2 V5].</li>
+</ul>
+<p><strong>Piège classique.</strong> Beaucoup de ces puces fonctionnent en « pont » (BTL) : aucune des deux bornes de sortie n'est la masse. <strong>Il ne faut jamais relier entre elles les bornes « − » de deux canaux</strong>, ni les relier à la masse ; on détruit l'étage [R3 §3.2].</p>
+<p><strong>Faire, acheter ou récupérer</strong> [R4 §2.2] :</p>
+<ul>
+<li><strong>assembler</strong> des modules achetés finis : oui ;</li>
+<li><strong>concevoir</strong> un circuit : non, aucun gain ;</li>
+<li><strong>récupérer</strong> : un AVR 7.1 d'occasion (110-200 €) sert de récepteur et d'ampli multicanal en HDMI LPCM ; pour servir d'ampli derrière un DSP actif, il lui faut des entrées analogiques 7.1, à vérifier sur la face arrière.</li>
+</ul>
+<p><strong>Compétence</strong> : faible (assemblage, câblage basse tension) ; moyenne dès qu'il y a du 230 V (§3.7).</p>
+<h3 id="34-dsp-traitement-numerique-du-signal">3.4 DSP : traitement numérique du signal</h3>
+<p><strong>Ce que c'est.</strong> Un petit calculateur audio. Il remplace le filtre passif par des filtres calculés, retarde chaque voie pour aligner les arrivées, et corrige la réponse. Les références [R3 §2.2 ; R8 §6.4] :</p>
+<ul>
+<li>puces <strong>ADAU1701</strong> (20-90 €, programmées avec SigmaStudio) et <strong>ADAU1452</strong> ;</li>
+<li>boîtiers <strong>miniDSP 2x4 HD</strong> (270-279 €) et <strong>Flex HT</strong> (799 € : 8 canaux PCM en HDMI ou USB, sans décodage Dolby ni DTS ; à ne pas confondre avec le Flex HT+ du §4.2, qui décode).</li>
+</ul>
+<p>Le grand avantage : on corrige à la souris, sans souder.</p>
+<p><strong>Faire, acheter ou récupérer</strong> : <strong>acheter</strong> [R4 §2.4].
+<strong>Compétence</strong> : moyenne, pour l'outil logiciel et la mesure. La mise au point demande 10 à 30 h par système [S1v2 §9].</p>
+<h3 id="35-decodage-atmos-dtsx">3.5 Décodage Atmos / DTS:X</h3>
+<p><strong>Ce que c'est.</strong> Le décodeur transforme le flux compressé d'un film en canaux, et place les « objets » Atmos sur les enceintes réellement présentes. Les algorithmes sont sous licence : <strong>aucune solution DIY n'existe</strong> [R3 §5].</p>
+<p><strong>Faire, acheter ou récupérer</strong> : <strong>acheter ou récupérer</strong> (AVR d'occasion en mode préampli, ou processeur).
+<strong>Compétence</strong> : faible (réglages de menu).</p>
+<h3 id="36-protection-et-alimentation">3.6 Protection et alimentation</h3>
+<ul>
+<li><strong>La protection des HP</strong> (relais anti-« boum » à l'allumage, protection contre une tension continue en sortie) : modules à <strong>9-25 €</strong>, à <strong>acheter</strong>. La plupart supposent un ampli à masse commune (classe AB) : sur un classe D en pont (BTL), il faut un module déclaré compatible BTL, ou s'en tenir aux protections internes de la puce et à une temporisation anti-« plop » côté DSP ; à vérifier sur chaque notice [R3 §6.2 ; R4 §2.7].</li>
+<li><strong>L'alimentation</strong>, à <strong>acheter</strong> : blocs externes de 24 à 48 V à 27-110 €, ou modules Mean Well « open frame » à 16-80 € [R8 §6.6 ; R4 §2.5].</li>
+</ul>
+<p>Le bloc externe certifié est la solution la plus sûre : il <strong>évite tout câblage 230 V par l'amateur</strong>. Une Mean Well LRS-350 open frame coûte ≈ 40-50 €, soit ≈ 55-70 € câblée avec embase, fusible et capot (c'est alors du 230 V) ; une alimentation linéaire à torique de 300 VA revient à ≈ 180-230 € tout compris, 3 à 4 fois plus [C5 §3.1].</p>
+<h3 id="37-le-230-v-d9-ce-que-dit-la-regle">3.7 Le 230 V (D9) : ce que dit la règle</h3>
+<p>La <strong>directive « basse tension » 2014/35/UE</strong> (EUR-Lex) vise les appareils mis sur le marché ; un appareil construit pour son propre usage n'y est pas soumis (Guide bleu 2022). Le vendre ou le donner, revente d'occasion comprise, peut en revanche faire de son auteur un fabricant tenu à la conformité CE. <strong>La responsabilité civile reste entière</strong> : en cas d'incendie, l'assureur cherchera la cause [C5 §3.3 ; R3 §6.3]. Le minimum technique :</p>
+<ul>
+<li>terre reliée au châssis métallique ;</li>
+<li>fusible en entrée ;</li>
+<li>isolation et serre-câbles ;</li>
+<li>séparation des fils secteur et des fils audio ;</li>
+<li>contrôle de continuité de la terre.</li>
+</ul>
+<p>Le cadrage accepte le 230 V (D9). Le rapport chiffre néanmoins la variante <strong>sans 230 V</strong>, avec blocs externes : <strong>+52 €</strong> en éco et <strong>+158 €</strong> en médian, en 5.1 (au-delà, à extrapoler : <strong>estimation</strong>). Elle est impossible en ambitieux, car les Hypex NC252MP intègrent une alimentation secteur [S1v2 §3.6].</p>
+<h3 id="38-synthese-faire-acheter-recuperer">3.8 Synthèse : faire, acheter, récupérer</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Bloc</th>
+<th>Verdict</th>
+<th>Coût indicatif</th>
+<th>Compétence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coffret</td>
+<td>faire</td>
+<td>10-20 % du prix d'une enceinte budget</td>
+<td>menuiserie de base</td>
+<td>[R8 §10]</td>
+</tr>
+<tr>
+<td>Filtre passif</td>
+<td>faire</td>
+<td>12-250 € par enceinte</td>
+<td>faible (kit) à élevée (conception)</td>
+<td>[R4 §2.1 ; R8 §2]</td>
+</tr>
+<tr>
+<td>Ampli de satellites</td>
+<td>assembler des modules, ou récupérer un AVR</td>
+<td>8-260 € par module ; AVR 7.1 d'occasion 110-200 € (entrées analogiques à vérifier)</td>
+<td>faible</td>
+<td>[R4 §2.2]</td>
+</tr>
+<tr>
+<td>Ampli de caisson</td>
+<td>assembler (gain de 100-150 € par caisson) ou acheter une plaque</td>
+<td>SAM-300D 249,95 € ; NX3000D 315 €</td>
+<td>faible à moyenne</td>
+<td>[R4 §2.3 ; S2 V8]</td>
+</tr>
+<tr>
+<td>DSP</td>
+<td>acheter</td>
+<td>20-799 €</td>
+<td>moyenne</td>
+<td>[R4 §2.4]</td>
+</tr>
+<tr>
+<td>Décodage</td>
+<td>acheter ou récupérer</td>
+<td>voir §4</td>
+<td>faible</td>
+<td>[R4 §2.6 ; C2]</td>
+</tr>
+<tr>
+<td>Alimentation</td>
+<td>acheter (bloc externe certifié de préférence)</td>
+<td>16-110 €</td>
+<td>faible (bloc) / moyenne (230 V)</td>
+<td>[R4 §2.5 ; C5 §3.1]</td>
+</tr>
+<tr>
+<td>Protection</td>
+<td>acheter (compatible BTL en classe D en pont)</td>
+<td>9-25 €</td>
+<td>faible</td>
+<td>[R4 §2.7]</td>
+</tr>
+<tr>
+<td>Circuit imprimé sur mesure</td>
+<td>ne pas faire</td>
+<td>JLCPCB 2-4 $ + ≈ 25 $ de port ; Aisler ≈ 38 € pour 3 cartes ; aucun gain final</td>
+<td>élevée</td>
+<td>[R4 §1]</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-faisabilite-par-branche">4. Faisabilité par branche</h2>
+<h3 id="41-branche-b-kit-passif-avr">4.1 Branche B : kit passif + AVR</h3>
+<p><strong>Principe.</strong> Toutes les enceintes, caissons compris, sont DIY et passives. L'AVR du commerce décode, corrige la pièce et amplifie. Les caissons reçoivent un ampli intégré : une plaque achetée (SPA100-D en éco, SAM-300D à 249,95 € en médian, Hypex FA501 en ambitieux) ou un module DIY, ce qui économise 105 à 210 € par système [S1v2 §1.3, §5.2].</p>
+<p><strong>Le choix de l'AVR</strong> se fait sur trois critères [C2 ; R5 §5].</p>
+<p><strong>1. Le nombre de canaux amplifiés.</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Besoin</th>
+<th>Modèles neufs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 canaux</td>
+<td>Denon AVR-S670H 499 €, X1800H 649 €</td>
+</tr>
+<tr>
+<td>7 canaux</td>
+<td>X1800H 649 €, X2900H 990 €</td>
+</tr>
+<tr>
+<td>9 canaux</td>
+<td>Onkyo TX-NR7100 990 €, Onkyo RZ30 1 390 €</td>
+</tr>
+<tr>
+<td>11 canaux</td>
+<td>X3900H 1 499 € ou X4800H 2 049 €, chacun + ampli stéréo d'appoint 149 € (9 canaux amplifiés, 11.4 traités) ; X6800H 3 700 € (11 amplifiés, en rupture) [S1v2 §1.5 ; C2 §1.1]</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chaque ligne donne les modèles retenus par gamme ; le X1800H sert de 5 canaux en médian et de 7 canaux en éco.</p>
+<p>Le <strong>passage à 11 canaux</strong> (x.1.4 avec 7 canaux au sol) coûte à lui seul <strong>+999 / +1 208 / +1 651 €</strong> (éco / méd. / amb.) [S1v2 §4.1].</p>
+<p><strong>2. Les sorties préampli</strong>, qui permettent d'évoluer vers des amplis externes :</p>
+<ul>
+<li>X1800H et X2900H n'en ont <strong>pas</strong> par canal ;</li>
+<li>X3300W et X3400H sont limités à 7 canaux ; les pré-sorties canal par canal du X3400H sont probables mais non confirmées (photo de la face arrière à exiger) [C2 §2] ;</li>
+<li>le X3700H offre un mode « Pre Amplifier » en 11.2 ;</li>
+<li>le X3900H dispose de 4 sorties caisson indépendantes [C2].</li>
+</ul>
+<p>Audio Science Review a mesuré le X3900H et le recommande, mais pas l'X3800H [R5 ; ASR].</p>
+<p><strong>3. La correction de pièce (D16)</strong> [C2 §7] :</p>
+<ul>
+<li><strong>Audyssey</strong> (XT ou XT32 selon le modèle) est incluse sur Denon et Marantz. L'application de réglage avancé coûte 22,99 €.</li>
+<li><strong>YPAO</strong> est inclus sur Yamaha.</li>
+<li><strong>Dirac Live</strong> est inclus sur Onkyo ; payant sur Denon (correction 319 €, Bass Control 269 €, lot 629 €) ; offert sur Marantz jusqu'au 31/12/2026, soit moins d'un mois après la date du rapport.</li>
+<li>Un DSP externe dédié aux caissons coûte environ 390 €.</li>
+</ul>
+<p><strong>AVR d'occasion (D10).</strong> Le modèle applique une décote de 10 % au prix demandé dans les annonces (<strong>estimation</strong> : aucune vente conclue n'a pu être lue) [S1v2 §1.5 ; C2 §6] :</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Modèle</th>
+<th>Prix retenu (annonce × 0,90)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X1500H</td>
+<td>207 €</td>
+</tr>
+<tr>
+<td>X2700H</td>
+<td>360 € (éco) / 428 € (médian)</td>
+</tr>
+<tr>
+<td>X3700H</td>
+<td>640 €</td>
+</tr>
+<tr>
+<td>X4500H</td>
+<td>660 €</td>
+</tr>
+<tr>
+<td>X4700H</td>
+<td>1 035 €</td>
+</tr>
+<tr>
+<td>X6700H</td>
+<td>1 710 €</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le levier vaut <strong>−562 € (−13 %)</strong> en 5.1.2 médian et <strong>−1 389 € (−20 %)</strong> en 7.2.4 médian ; −6 à −24 % sur l'ensemble des configurations [S1v2 §5.2 ; Résumé n° 2]. Le prix à payer : pas de garantie, un firmware incertain, et le HDMI. Les modèles 2016-2018 n'ont ni eARC (retour audio HDMI depuis la TV) ni 4K120 ; les X2700H et X3700H (2020) ont un défaut HDMI avec certaines sources 4K120, corrigé par l'adaptateur Denon SPK618 [C2 §5.2].</p>
+<p><strong>Faisabilité.</strong> C'est la branche la plus documentée. Le risque principal est <strong>acoustique, pas électrique</strong>. Un filtre passif mal conçu donne un son médiocre que la correction de pièce de l'AVR ne rattrape qu'en partie, car elle corrige la réponse au point d'écoute, pas la directivité. <strong>Compétences</strong> : menuiserie, soudure, mesure. <strong>Temps</strong> : ≈ 60 h pour reproduire un kit 5.1 médian, ≈ 110 h en 7.2.4 ; 90-110 h ou 140-160 h en conception propre [S1v2 §9].</p>
+<h3 id="42-branche-a-preamplifie-salon">4.2 Branche A : préamplifié, salon</h3>
+<p><strong>Principe.</strong> Chaque enceinte embarque ses amplis, un par voie, et son filtrage actif par DSP. Ou bien l'amplification est centralisée dans un rack. Un <strong>décodeur du commerce</strong> fournit les canaux en sortie ligne [S1v2 §1.5 ; C2 §4]. La branche A n'est chiffrée qu'en conception propre (filtrage par DSP) : un kit publié à filtre passif n'y est pas réutilisable.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Gamme</th>
+<th>Décodeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Éco</td>
+<td>AVR d'occasion utilisé en préampli : X3400H ou X3300W à 360 € (≤ 7 canaux ; X3300W confirmé, X3400H probable), X3700H à 640 € (11.2)</td>
+</tr>
+<tr>
+<td>Médian</td>
+<td>miniDSP <strong>Flex HT+</strong> à 1 099 € (Coolkidsaudio ; décode l'Atmos et le DTS:X ; 8 sorties, donc pas de 7.1.4 et, en 7.2, 2e caisson en Y, même signal ; Dirac probablement payant ; livraisons annoncées fin novembre 2026, non confirmées), ou processeur <strong>Tonewinner AT-200</strong> à 1 190 € (7.2.4, HDMI 2.0 4K60, Audiophonics), retenu dès le 5.1.4</td>
+</tr>
+<tr>
+<td>Ambitieux</td>
+<td>X3900H en processeur</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ce que la branche A apporte</strong> :</p>
+<ul>
+<li>le filtre se règle sans soudure ;</li>
+<li>chaque HP a son ampli, donc pas d'interaction filtre-ampli et une meilleure tenue en puissance ;</li>
+<li>les retards sont alignés ;</li>
+<li>la correction est fine, voie par voie.</li>
+</ul>
+<p><strong>Ce qu'elle coûte.</strong></p>
+<ul>
+<li><strong>En argent.</strong> Elle va de −15 à +28 % de la branche B avec AVR neuf. Elle reste toujours plus chère que B avec AVR d'occasion, de +320 à +3 566 € [S1v2 §3.6]. En 7.2.4 médian, A coûte <strong>6 709 €</strong> contre 7 091 € pour B neuf, soit −382 € : l'électronique et le décodeur (2 231 €) coûtent un peu plus que l'AVR (2 198 €), mais le kit A n'a ni filtres passifs ni composants d'essai (4 478 € contre 4 893 €). En 5.1.2 médian, A coûte 514 € de plus [S1v2 §5.2].</li>
+<li><strong>En compétences.</strong> La branche ajoute environ 15 h de construction et 10 à 30 h de mise au point DSP [S1v2 §9].</li>
+<li><strong>En risque.</strong> Il faut alimenter les amplis, et donc souvent passer par le 230 V (variante sans 230 V : §3.7). Les boîtiers multiples (décodeur, DSP, amplis, PC) exposent aux boucles de masse : liaisons symétriques ou isolateurs (non chiffrés) [R3 §6.2].</li>
+<li><strong>En revente.</strong> Un système actif DIY se revend mal.</li>
+</ul>
+<p><strong>Faisabilité.</strong> Elle est réelle pour quelqu'un qui accepte d'apprendre un outil DSP ; le matériel est banal. Le point dur est la <strong>cohérence du système</strong> : les niveaux, retards et phases de chaque canal doivent s'accorder entre eux et avec le décodeur.</p>
+<h3 id="43-branche-a-pc-de-bureau-champ-proche-d13">4.3 Branche A : PC de bureau, champ proche (D13)</h3>
+<p><strong>Le besoin change d'échelle</strong> [C5 §1]. À 0,6-1 m, 100 dB crête ne demandent que 10 à 25 W par satellite. La limite vient du <strong>débattement</strong> des petits HP sous 120 Hz, pas de la puissance. La solution cohérente : des satellites coupés à 120-150 Hz et un caisson de 20-25 cm sous le bureau.</p>
+<p><strong>Les HP.</strong> Le <strong>large bande de 7-9 cm</strong> ou le <strong>petit coaxial</strong> évitent les problèmes de raccordement entre tweeter et boomer d'un 2 voies écouté de très près [C5 §1.4] :</p>
+<ul>
+<li>large bande : Visaton FRS 8 M 13,50 €, Dayton ND91-4 33,90 €, RS75-4 36,90 €, Tang Band W3-881SJF 38,90 € ;</li>
+<li>coaxial : Dayton CX120-8 41,95 €, SB12PFC25-4-COAX 56,95 €.</li>
+</ul>
+<p><strong>Les chaînes de référence</strong> [S1v2 §3.7 ; C5 §1.5] :</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Gamme</th>
+<th>Chaîne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Éco</td>
+<td>USB → GAB8 (7.1 en USB, 10 × 50 W) + bloc 24 V ; gestion des graves dans <strong>Equalizer APO</strong> (logiciel libre) ; 5 × FRS 8 M</td>
+</tr>
+<tr>
+<td>Médian</td>
+<td>ND91 ou RS75 + convertisseur USB → 8 sorties analogiques (UCM-D2A, Wondom 57,90 €) + amplis</td>
+</tr>
+<tr>
+<td>Ambitieux</td>
+<td>Alpair 5 + interface Behringer UMC1820 (169 €) + 4 cartes 3E Audio TPA3255 (499,60 €) + alimentation open frame LRS-350-48 (230 V)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Coût</strong> : 570 / 1 002 / 2 630 € en 5.1 et 639 / 1 147 / 2 961 € en 7.1 (éco / médian / ambitieux, §6.1). Ces montants comprennent le micro UMIK-1 seul (109 €), sans DATS : aucun filtre passif n'est à concevoir [S1v2 §3.7].</p>
+<p><strong>Limites</strong> :</p>
+<ol>
+<li><strong>Pas d'Atmos par USB ni en analogique.</strong> Windows ne sort que du <strong>PCM 7.1</strong> au maximum. L'Atmos et le DTS:X (application Dolby Access ou DTS) ne passent <strong>qu'en HDMI vers un AVR ou un processeur qui les décode</strong> ; le S/PDIF ne transporte que du 5.1 compressé [C5 §1.6 ; learn.microsoft.com/windows/win32/coreaudio/spatial-sound].</li>
+<li><strong>La combinaison GAB8 + Equalizer APO n'a été testée par personne publiquement</strong> ; la syntaxe d'Equalizer APO le permet en théorie [C5 §1.5.1 ; S2]. En médian et en ambitieux, le fonctionnement en 7.1 WDM de l'UCM-D2A et de l'UMC1820 avec Equalizer APO (inopérant en ASIO) n'est pas vérifié non plus [C5 §1.5].</li>
+<li><strong>Face au commerce</strong> : le <strong>Logitech Z906</strong> coûte 249,99-379,95 € selon la date et le vendeur [C5 §1.8 ; S2 V4]. Aucun 5.1 Edifier n'est vendu en France. Le DIY éco (570 €, 461 € sans micro) coûte 1,2 à 2,3 fois le Z906 ; il apporte le 7.1, l'égalisation et des HP identifiés [S1v2 §6.3]. Le DIY médian vise une qualité que le commerce PC ne propose pas.</li>
+</ol>
+<p><strong>Faisabilité.</strong> C'est l'orientation la plus accessible : pas de 230 V en éco et en médian (bloc 24 V externe ; l'ambitieux chiffré utilise une LRS-350-48 et une plaque Hypex FA251 sur secteur), de petits coffrets, 15-30 h de travail [S1v2 §9]. En contrepartie, la réussite dépend d'une chaîne logicielle non validée.</p>
+<h3 id="44-les-trois-orientations-face-a-face">4.4 Les trois orientations face à face</h3>
+<p>Le tableau résume les compromis. Aucune case n'est un verdict : le poids de chaque critère dépend de l'usage (film, musique, jeu), de la pièce et du goût pour l'électronique.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>(1) Kit PC</th>
+<th>(2) Préamplifié (A salon)</th>
+<th>(3) Kit passif + AVR (B)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Budget 5.1 éco / méd. / amb.</td>
+<td>570 / 1 002 / 2 630 €</td>
+<td>2 168 / 4 298 / 9 287 €</td>
+<td>2 135 / 3 511 / 7 933 € (neuf) ; 1 843 / 3 289 / 6 919 € (occasion)</td>
+</tr>
+<tr>
+<td>Atmos / DTS:X</td>
+<td>non (PCM 7.1 au maximum)</td>
+<td>oui, par le décodeur du commerce</td>
+<td>oui, par l'AVR</td>
+</tr>
+<tr>
+<td>Mise au point du son</td>
+<td>DSP logiciel (Equalizer APO)</td>
+<td>DSP, voie par voie</td>
+<td>filtre passif soudé + correction de l'AVR</td>
+</tr>
+<tr>
+<td>230 V</td>
+<td>non en éco et en médian (bloc 24 V) ; oui en ambitieux (LRS-350-48, FA251)</td>
+<td>souvent ; sans 230 V : +52-158 € en 5.1, impossible en ambitieux</td>
+<td>AVR certifié ; plaques de caisson du commerce prêtes à brancher mais montées dans un coffret DIY ; câblage 230 V avec l'option plaque DIY</td>
+</tr>
+<tr>
+<td>Compétences clés</td>
+<td>logiciel, petite menuiserie</td>
+<td>DSP, mesure, câblage électronique</td>
+<td>menuiserie, soudure, mesure</td>
+</tr>
+<tr>
+<td>Temps</td>
+<td>15-30 h</td>
+<td>+15 h et +10-30 h par rapport à B</td>
+<td>60-160 h selon le format et la conception</td>
+</tr>
+<tr>
+<td>Point non validé</td>
+<td>GAB8 + Equalizer APO ; 7.1 WDM des interfaces</td>
+<td>cohérence décodeur, DSP et amplis ; pré-sorties du X3400H ; archétypes de conception propre (corrigeables par DSP)</td>
+<td>archétypes de conception propre</td>
+</tr>
+<tr>
+<td>Revente</td>
+<td>faible</td>
+<td>faible</td>
+<td>AVR revendable ; enceintes DIY peu revendables</td>
+</tr>
+<tr>
+<td>Évolution</td>
+<td>limitée au 7.1</td>
+<td>par le décodeur (AT-200 : 7.2.4)</td>
+<td>par l'AVR (11 canaux)</td>
+</tr>
+</tbody>
+</table></div>
+<p>[S1v2 §3, §9 ; C5 ; C2]</p>
+<p><strong>Ce qui distingue (1) et (2) de (3)</strong>, c'est l'endroit du filtrage. Le filtre passif est figé dans l'enceinte : il faut le concevoir, ou le reproduire, juste, et une retouche se fait au fer à souder. Le filtrage actif se modifie en quelques minutes, mais il faut maîtriser un logiciel et une mesure plus rigoureuse (aligner les voies d'une même enceinte), et l'on multiplie amplis, alimentations et câbles.</p>
+<p><strong>Ce qui distingue (1) et (2)</strong>, c'est la source et l'échelle. Le kit PC sert un poste de travail : enceintes proches et peu sollicitées, source PC, aucun appareil du commerce coûteux, pas d'Atmos. Le préamplifié de salon reprend les enceintes de (3) avec une électronique plus fournie ; son coût dépend d'abord du décodeur : parité avec B neuf en 5.1 éco (+2 %) et −14 % en 7.2.4 éco avec un AVR d'occasion en préampli, −5 % en 7.2.4 médian avec l'AT-200, nettement plus cher en ambitieux avec le X3900H et des modules Hypex [S1v2 §3.6].</p>
+<p><strong>Ce qui rapproche (2) et (3)</strong> : la même menuiserie, les mêmes HP, les mêmes caissons et la même dépendance envers un décodeur du commerce. L'écart de prix compte donc moins que l'écart de méthode : souder un filtre une fois pour toutes, ou régler un DSP en continu.</p>
+<p>Deux combinaisons restent ouvertes et ne sont pas chiffrées comme orientations distinctes :</p>
+<ul>
+<li><strong>une branche B qui évolue vers A.</strong> On commence avec un AVR à sorties préampli (X3700H d'occasion, X3900H), puis on ajoute des amplis externes ou un bi-amplificateur actif sur les frontales [C2] ;</li>
+<li><strong>un poste PC branché en HDMI sur l'AVR du salon</strong>, qui récupère l'Atmos par Dolby Access, mais n'est plus un système de bureau en champ proche [C5 §1.6].</li>
+</ul>
+<hr />
+<h2 id="5-marche-et-diy-a-format-egal">5. Marché et DIY, à format égal</h2>
+<h3 id="51-methode">5.1 Méthode</h3>
+<p>Les enceintes et caissons DIY (kit, mesure de 319 € comprise) sont comparés à des enceintes du commerce de même format (bibliothèques ou colonnes, même nombre de canaux et de caissons), majorées de 5 % pour les accessoires (<strong>estimation</strong>). Sur le système complet, le même AVR des deux côtés dilue l'écart : en 7.2.4 médian bibliothèques, −11 % (M1) et −6 % (M2) avec AVR neuf. Six gammes de référence [S1v2 §6.1-6.2] :</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Ligne</th>
+<th>Gamme</th>
+<th>Bibliothèque</th>
+<th>Colonne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>Polk XT</td>
+<td>XT20, 239 €</td>
+<td>XT60, 449 €</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Klipsch R</td>
+<td>R-50M, 349 €</td>
+<td>R-600F, 990 €</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>KEF Q Meta</td>
+<td>Q3 Meta, 698 € (fr.kef.com, S2 V12)</td>
+<td>Q7, 1 598 €</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Klipsch RP II</td>
+<td>RP-600M II, 690 €</td>
+<td>RP-6000F II, 1 490 €</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>Focal Aria Evo X</td>
+<td>Aria N°1, 1 490 €</td>
+<td>Aria N°2, 3 399 €</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>KEF R Meta</td>
+<td>R3 Meta, 2 390 €</td>
+<td>R7, 5 249 €</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="52-resultats">5.2 Résultats</h3>
+<p>Écart DIY / commerce, enceintes et caissons seuls, sur les 7 configurations (négatif = DIY moins cher) :</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Gamme DIY</th>
+<th>Bibliothèques, propre</th>
+<th>Bibliothèques, publiée</th>
+<th>Colonnes, propre</th>
+<th>Colonnes, publiée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Éco vs Polk XT (E1)</td>
+<td>+41 à +73 %</td>
+<td>+59 à +94 %</td>
+<td>+33 à +53 %</td>
+<td>+56 à +81 %</td>
+</tr>
+<tr>
+<td>Éco vs Klipsch R (E2)</td>
+<td>−6 à +28 %</td>
+<td>+8 à +43 %</td>
+<td>−22 à −7 %</td>
+<td>−7 à +10 %</td>
+</tr>
+<tr>
+<td>Médian vs Q Meta / RP II (M1/M2)</td>
+<td>−18 à +11 %</td>
+<td>−3 à +29 %</td>
+<td>−28 à −8 %</td>
+<td>−20 à +1 %</td>
+</tr>
+<tr>
+<td>Ambitieux vs Aria Evo X (H2)</td>
+<td>+15 à +30 %</td>
+<td>+40 à +64 %</td>
+<td>+4 à +16 %</td>
+<td>+8 à +30 %</td>
+</tr>
+<tr>
+<td>Ambitieux vs R Meta (H1)</td>
+<td>−38 à −31 %</td>
+<td>−21 à −16 %</td>
+<td>−40 à −37 %</td>
+<td>−34 à −31 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>[<code>S1v2-leviers-evolution-commerce.csv</code>, bloc « commerce » ; S1v2 §6.2]</p>
+<p><strong>Scénario optimisé</strong> : L/C/R médians, surround et hauteurs éco (D8), MDF en plaque entière, peinture, plaques de caisson DIY, mesure complète, AVR d'occasion ; le commerce reçoit le même AVR d'occasion [S1v2 §7].</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Système DIY</th>
+<th>Coût</th>
+<th>Écart avec M1 / M2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7.2.4 bibliothèques, propre</td>
+<td>4 931 €</td>
+<td>−25 / −20 %</td>
+</tr>
+<tr>
+<td>7.2.4 bibliothèques, publiée</td>
+<td>5 370 €</td>
+<td>−18 / −13 %</td>
+</tr>
+<tr>
+<td>7.2.4 colonnes, propre</td>
+<td>5 144 €</td>
+<td>−31 / −27 %</td>
+</tr>
+<tr>
+<td>5.1 bibliothèques, propre</td>
+<td>2 945 €</td>
+<td>−12 / −2 %</td>
+</tr>
+<tr>
+<td>5.1 bibliothèques, publiée</td>
+<td>3 266 €</td>
+<td>−2 / +8 %</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="53-ce-que-disent-les-ratios-du-referentiel">5.3 Ce que disent les ratios du référentiel</h3>
+<p>R6 établit des ratios de prix DIY/commerce à qualité mesurée comparable [R6 §5.3] :</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Ce qu'achète l'amateur</th>
+<th>Ratio DIY/commerce</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HP bruts + conception publiée gratuite</td>
+<td>0,15-0,35</td>
+</tr>
+<tr>
+<td>Kit de filtre + HP</td>
+<td>0,25-0,45 (<strong>estimation</strong>)</td>
+</tr>
+<tr>
+<td>Kit complet</td>
+<td>0,4-0,7</td>
+</tr>
+<tr>
+<td>Caissons</td>
+<td>0,65-0,85</td>
+</tr>
+<tr>
+<td>Sous 300 € la paire</td>
+<td>≥ 1 (le commerce gagne)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ces ratios portent sur les <strong>enceintes seules</strong>. Dans un système complet, l'AVR, la mesure et les caissons, à prix presque identiques des deux côtés, diluent l'avantage. D'où les écarts modestes du §5.2.</p>
+<p>Des mesures publiées montrent que des conceptions DIY réputées atteignent le niveau d'enceintes plusieurs fois plus chères : Erin's Audio Corner (Philharmonic BMR, HTM-12), Samba, Overnight Sensations face à Neumi BS5, CSS SDX12 face à SVS SB4000 [R6 §4]. Ces résultats valent <strong>pour des conceptions éprouvées</strong>, pas pour un premier essai non mesuré.</p>
+<h3 id="54-les-autres-concurrents-du-commerce">5.4 Les autres concurrents du commerce</h3>
+<ul>
+<li><strong>Barres de son haut de gamme</strong> : un ensemble Sonos complet coûte <strong>2 786 €</strong> [R5 §4]. C'est moins encombrant, mais sans séparation réelle des canaux.</li>
+<li><strong>Systèmes PC</strong> : voir le §4.3.</li>
+</ul>
+<hr />
+<h2 id="6-couts-complets">6. Coûts complets</h2>
+<p>Base : bibliothèques en conception propre, niveau salon, kit de mesure complet, hauteurs en applique. Montants tirés de <code>S1v2-modele-couts.csv</code>, arrondis à l'euro.</p>
+<h3 id="61-toutes-configurations-eco-median-ambitieux">6.1 Toutes configurations : éco / médian / ambitieux</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Config.</th>
+<th>Kit B seul</th>
+<th>B + AVR neuf</th>
+<th>B + AVR occasion</th>
+<th>Branche A</th>
+<th>A-PC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1</td>
+<td>1 636 / 2 862 / 5 884</td>
+<td>2 135 / 3 511 / 7 933</td>
+<td>1 843 / 3 289 / 6 919</td>
+<td>2 168 / 4 298 / 9 287</td>
+<td>570 / 1 002 / 2 630</td>
+</tr>
+<tr>
+<td>7.1</td>
+<td>1 828 / 3 349 / 7 208</td>
+<td>2 477 / 4 339 / 9 257</td>
+<td>2 188 / 3 777 / 8 243</td>
+<td>2 508 / 4 883 / 11 809</td>
+<td>639 / 1 147 / 2 961</td>
+</tr>
+<tr>
+<td>7.2</td>
+<td>2 251 / 4 154 / 8 499</td>
+<td>2 900 / 5 144 / 10 548</td>
+<td>2 611 / 4 582 / 9 534</td>
+<td>2 931 / 5 688 / 13 100</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5.1.2</td>
+<td>1 876 / 3 257 / 6 838</td>
+<td>2 525 / 4 247 / 8 887</td>
+<td>2 236 / 3 685 / 7 873</td>
+<td>2 557 / 4 762 / 10 536</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5.1.4</td>
+<td>2 064 / 3 601 / 7 740</td>
+<td>3 054 / 4 991 / 9 789</td>
+<td>2 704 / 4 261 / 8 775</td>
+<td>3 025 / 5 319 / 11 731</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7.1.4</td>
+<td>2 255 / 4 088 / 9 065</td>
+<td>3 903 / 6 286 / 12 765</td>
+<td>2 955 / 4 897 / 10 775</td>
+<td>3 300 / 5 904 / 14 253</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7.2.4</td>
+<td>2 679 / 4 893 / 10 355</td>
+<td>4 327 / 7 091 / 14 055</td>
+<td>3 379 / 5 702 / 12 065</td>
+<td>3 723 / 6 709 / 15 544</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>[S1v2 §3]</p>
+<p><strong>Frontales en colonnes, conception propre</strong> (B + AVR neuf / A) : 5.1 = 2 276 / 3 735 / 9 368 € et 2 465 / 4 679 / 11 557 € ; 7.2.4 = 4 468 / 7 316 / 15 490 € et 3 955 / 7 145 / 17 032 € (éco / méd. / amb., CSV). La branche A n'est chiffrée qu'en conception propre.</p>
+<h3 id="62-couts-unitaires-conception-propre-publiee">6.2 Coûts unitaires (conception propre / publiée)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Enceinte</th>
+<th>Éco</th>
+<th>Médian</th>
+<th>Ambitieux</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frontale bibliothèque</td>
+<td>110 / 169 €</td>
+<td>234 / 332 €</td>
+<td>652 / 812 €</td>
+</tr>
+<tr>
+<td>Centrale</td>
+<td>225 / 331 €</td>
+<td>443 / 614 €</td>
+<td>1 134 / 1 749 €</td>
+</tr>
+<tr>
+<td>Surround / arrière</td>
+<td>86 / 142 €</td>
+<td>213 / 324 €</td>
+<td>595 / 812 €</td>
+</tr>
+<tr>
+<td>Caisson (reflex 150 L ; clos 100 L en ambitieux) ; SPL max à 25 Hz au canapé</td>
+<td>386 € (≈ 108 dB)</td>
+<td>745 € (≈ 110 dB)</td>
+<td>1 196 € (≈ 106 dB)</td>
+</tr>
+<tr>
+<td>Hauteur en applique</td>
+<td>87 €</td>
+<td>162 €</td>
+<td>427 €</td>
+</tr>
+<tr>
+<td>Hauteur encastrée</td>
+<td>117 €</td>
+<td>157 €</td>
+<td>268 €</td>
+</tr>
+<tr>
+<td>Hauteur murale haute</td>
+<td>82 €</td>
+<td>155 €</td>
+<td>417 €</td>
+</tr>
+<tr>
+<td>Up-firing DIY</td>
+<td>86 €</td>
+<td>100 €</td>
+<td>130 €</td>
+</tr>
+<tr>
+<td>Up-firing du commerce</td>
+<td>129 €</td>
+<td>214 €</td>
+<td>381 €</td>
+</tr>
+</tbody>
+</table></div>
+<p>[S1v2 §2]</p>
+<p>Un clos de 60 L ne donnerait qu'environ 96 dB à 25 Hz au canapé [C4 §4.3]. Le caisson ambitieux, plus cher, mise sur le clos (transitoires, encombrement) plutôt que sur le niveau à 25 Hz [S1v2 §1.3].</p>
+<h3 id="63-ou-va-largent-724-median-b-avr-neuf-7-091">6.3 Où va l'argent : 7.2.4 médian, B + AVR neuf (7 091 €)</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Poste (CSV)</th>
+<th>Montant</th>
+<th>Part</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AVR 11 canaux (X4800H + ampli stéréo d'appoint)</td>
+<td>2 198 €</td>
+<td>31 %</td>
+</tr>
+<tr>
+<td>Haut-parleurs (caissons compris)</td>
+<td>1 692 €</td>
+<td>24 %</td>
+</tr>
+<tr>
+<td>Plaques d'amplification des caissons</td>
+<td>500 €</td>
+<td>7 %</td>
+</tr>
+<tr>
+<td>Filtres passifs</td>
+<td>485 €</td>
+<td>7 %</td>
+</tr>
+<tr>
+<td>Bois</td>
+<td>344 €</td>
+<td>5 %</td>
+</tr>
+<tr>
+<td>Kit de mesure</td>
+<td>319 €</td>
+<td>4 %</td>
+</tr>
+<tr>
+<td>Aléas (5 %)</td>
+<td>215 €</td>
+<td>3 %</td>
+</tr>
+<tr>
+<td>Finitions</td>
+<td>123 €</td>
+<td>2 %</td>
+</tr>
+<tr>
+<td>Autres : câbles, consommables, grilles, supports, atelier, port</td>
+<td>≈ 1 215 €</td>
+<td>17 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>[S1v2 §3.5]</p>
+<p>Sur les 14 configurations éco et médian (B + AVR neuf, bibliothèques, propre), l'AVR représente ≈ 19 à 42 % du total, et les caissons complets (HP, bois, plaque) ≈ 10 à 29 % selon leur nombre (calcul sur le CSV).</p>
+<h3 id="64-hors-totaux">6.4 Hors totaux</h3>
+<ul>
+<li><strong>Traitement acoustique (D18)</strong> : panneau DIY à ≈ 37-46 €, contre 115 € dans le commerce [C3 §3].</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Niveau</th>
+<th>Contenu</th>
+<th>Coût DIY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimal</td>
+<td>6 panneaux</td>
+<td>≈ 250 €</td>
+</tr>
+<tr>
+<td>Standard</td>
+<td>10 panneaux + 4 coins</td>
+<td>≈ 815 €</td>
+</tr>
+<tr>
+<td>Étendu</td>
+<td>14 panneaux + 4 coins pleine hauteur</td>
+<td>≈ 1 400 €</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Pose des hauteurs</strong> (D2) : les supports sont dans les totaux ; les autres modes sont des leviers. En 7.2.4 médian : applique + goulotte +147 €, encastré −33 €, murale haute −27 €, up-firing DIY −258 €, up-firing du commerce +166 €, soit moins de 4 % du total en éco et en médian [S1v2 §4.2].</li>
+<li><strong>Outillage</strong> : supposé possédé (cadrage) ; l'atelier, l'outillage de finition (41-113 €) et celui de l'encastré (+35 €) sont déjà dans les totaux.</li>
+</ul>
+<hr />
+<h2 id="7-sensibilite-leviers-scenario-optimise-evolution">7. Sensibilité, leviers, scénario optimisé, évolution</h2>
+<h3 id="71-les-leviers-classes">7.1 Les leviers classés</h3>
+<p>Deux références : <strong>5.1.2 médian B + AVR neuf (4 247 €)</strong> et <strong>7.2.4 médian B + AVR neuf (7 091 €)</strong> [S1v2 §5.2].</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Levier</th>
+<th>Effet sur 5.1.2</th>
+<th>Effet sur 7.2.4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Satellites en gamme ambitieuse</td>
+<td>+2 303 € (+54 %)</td>
+<td>+3 332 € (+47 %)</td>
+</tr>
+<tr>
+<td>Niveau de référence</td>
+<td>+2 437 € (+57 %)</td>
+<td>+988 € (+14 %)</td>
+</tr>
+<tr>
+<td>AVR de classe ambitieuse</td>
+<td>+1 059 € (+25 %)</td>
+<td>+1 502 € (+21 %)</td>
+</tr>
+<tr>
+<td>AVR d'occasion</td>
+<td>−562 € (−13 %)</td>
+<td>−1 389 € (−20 %)</td>
+</tr>
+<tr>
+<td>Satellites en gamme éco</td>
+<td>−631 €</td>
+<td>−888 €</td>
+</tr>
+<tr>
+<td>Conception publiée</td>
+<td>+539 € (+13 %)</td>
+<td>+901 € (+13 %)</td>
+</tr>
+<tr>
+<td>Un caisson de plus ou de moins</td>
+<td>+805 €</td>
+<td>±805 €</td>
+</tr>
+<tr>
+<td>Caissons éco / ambitieux</td>
+<td>−350 / +311 €</td>
+<td>−699 / +621 €</td>
+</tr>
+<tr>
+<td>Dirac Live</td>
+<td>+319 €</td>
+<td>+629 €</td>
+</tr>
+<tr>
+<td>Branche A au lieu de B</td>
+<td>+514 €</td>
+<td>−382 €</td>
+</tr>
+<tr>
+<td>AVR de classe éco</td>
+<td>−341 €</td>
+<td>−550 €</td>
+</tr>
+<tr>
+<td>Placage au lieu de vinyle</td>
+<td>+328 €</td>
+<td>+532 €</td>
+</tr>
+<tr>
+<td>Gammes mixtes (D8)</td>
+<td>−257 €</td>
+<td>−514 €</td>
+</tr>
+<tr>
+<td>AVR en promotion</td>
+<td>−148 €</td>
+<td>−330 €</td>
+</tr>
+<tr>
+<td>Contreplaqué bouleau au lieu de MDF (estimation)</td>
+<td>+215 €</td>
+<td>+301 €</td>
+</tr>
+<tr>
+<td>Hauteurs en up-firing DIY</td>
+<td>−129 €</td>
+<td>−258 €</td>
+</tr>
+<tr>
+<td>Frontales en colonnes</td>
+<td>+224 €</td>
+<td>+224 €</td>
+</tr>
+<tr>
+<td>Kit de mesure réduit</td>
+<td>−210 €</td>
+<td>−210 €</td>
+</tr>
+<tr>
+<td>Plaques de caisson DIY</td>
+<td>−105 €</td>
+<td>−210 €</td>
+</tr>
+<tr>
+<td>Centrale MTM</td>
+<td>−152 €</td>
+<td>−152 €</td>
+</tr>
+<tr>
+<td>Câble FRNC (sans halogène, pour l'encastré)</td>
+<td>+80 €</td>
+<td>+137 €</td>
+</tr>
+<tr>
+<td>Sourcing hors UE</td>
+<td>−9 €</td>
+<td>−20 €</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Lecture</strong></p>
+<ul>
+<li><strong>Le niveau de référence.</strong> Son poids relatif baisse en 7.2.4 parce que l'AVR 11 canaux a déjà des pré-sorties et que les deux caissons sont déjà comptés [S1v2 §5.4]. En 5.1 B + AVR neuf, il ajoute +120 % en éco, +74 % en médian et +26 % en ambitieux [S1v2 §5.2]. C4 estimait +1 400 à +2 800 € en médian [C4 §5.3] : le +988 € du 7.2.4 est un résultat de modèle, à prendre avec prudence.</li>
+<li><strong>Les leviers de détail sont mineurs</strong> (moins de 4 %) : finition peinture ou vinyle, mode de pose des hauteurs, sourcing hors UE ; le placage fait exception (+8 %).</li>
+<li><strong>Le levier « contreplaqué »</strong> porte sur du bouleau multiplis de négoce (≈ 60 €/m², ≈ 75 €/m² effectif avec les chutes : <strong>estimation</strong> ; 71-73 €/m² relevés en grande surface [C3 §4.2]). La base ambitieuse utilise un contreplaqué de feuillus, moins cher (43,6 €/m²) [S1v2 §1.4].</li>
+</ul>
+<h3 id="72-effet-du-nombre-de-canaux">7.2 Effet du nombre de canaux</h3>
+<p>Le passage de 5.1 à 7.2.4 en B + AVR neuf ajoute [S1v2 §4] :</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Éco</th>
+<th>Médian</th>
+<th>Ambitieux</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Surcoût</td>
+<td>+2 192 € (+103 %)</td>
+<td>+3 581 € (+102 %)</td>
+<td>+6 122 € (+77 %)</td>
+</tr>
+<tr>
+<td>Dont saut à 11 canaux d'AVR</td>
+<td>+999 €</td>
+<td>+1 208 €</td>
+<td>+1 651 €</td>
+</tr>
+</tbody>
+</table></div>
+<p>Le palier de <strong>5.1.2 à 5.1.4</strong> est particulier. En AVR neuf, il fait passer de 7 à 9 canaux, avec un AVR plus cher, pour deux enceintes qui coûtent 2 × 87 à 2 × 427 €. Celui de 5.1.4 à 7.1.4 impose les 11 canaux [S1v2 §4].</p>
+<h3 id="73-evolutivite-d15-commencer-petit-finir-en-724">7.3 Évolutivité (D15) : commencer petit, finir en 7.2.4</h3>
+<p>Quatre chemins pour atteindre un 7.2.4 [S1v2 §8]. L'AVR revendu est compté à 65 % de son prix d'achat, 85 % s'il était d'occasion (<strong>estimation</strong>).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Chemin</th>
+<th>Éco</th>
+<th>Médian</th>
+<th>Ambitieux</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AVR 11 canaux neuf dès le départ, enceintes ajoutées au fil du temps</td>
+<td>4 367 €</td>
+<td>7 141 €</td>
+<td>12 633 €</td>
+</tr>
+<tr>
+<td>Commencer avec un petit AVR, puis le remplacer</td>
+<td>4 769 €</td>
+<td>7 369-7 488 €</td>
+<td>14 852 €</td>
+</tr>
+<tr>
+<td>AVR 11 canaux d'occasion dès le départ</td>
+<td>3 419 €</td>
+<td>5 752 €</td>
+<td>12 145 €</td>
+</tr>
+<tr>
+<td>7.2.4 directement, AVR neuf</td>
+<td>4 327 €</td>
+<td>7 091 €</td>
+<td>14 055 €</td>
+</tr>
+</tbody>
+</table></div>
+<p>En ambitieux, le premier chemin utilise un X4800H + ampli stéréo, l'achat direct un X6800H (3 700 €, en rupture) : les deux totaux ne portent pas sur le même AVR.</p>
+<p>Ce qui est fixé dès le départ, et coûte cher à changer :</p>
+<ul>
+<li>le nombre de canaux de l'AVR ;</li>
+<li>la gamme de tweeter, pour l'homogénéité de timbre ;</li>
+<li>le précâblage du plafond : 4 points précâblés coûtent ≈ 68 € de plus qu'un précâblage pour 2 [C3 §1.2].</li>
+</ul>
+<hr />
+<h2 id="8-ou-economiser-ou-ne-pas-economiser-risques">8. Où économiser, où ne pas économiser, risques</h2>
+<h3 id="81-economies-efficaces">8.1 Économies efficaces</h3>
+<p>Classées par gain [S1v2 §5.2 ; R7 §7] :</p>
+<ul>
+<li><strong>AVR d'occasion</strong> : −6 à −24 % selon la configuration (−13 % en 5.1.2 médian, −20 % en 7.2.4 médian), sous réserve d'un test HDMI et de toutes les sorties avant l'achat.</li>
+<li><strong>Conception propre</strong> plutôt que publiée : −539 à −901 €. Elle exige la mesure et VituixCAD ; R6 §7 et R7 §8 considèrent au contraire la conception publiée comme un poste à ne pas économiser pour un premier projet.</li>
+<li><strong>Gammes mixtes (D8)</strong> : −257 à −514 €.</li>
+<li><strong>AVR de la génération précédente en promotion</strong> : −148 à −330 €.</li>
+<li><strong>Plaques de caisson DIY</strong> : −105 à −210 €.</li>
+<li><strong>Kit de mesure réduit</strong>, si l'on reproduit un kit publié : −210 €.</li>
+<li><strong>Achats groupés chez un fournisseur européen</strong> [R7 §2.1, §2.4]. Soundimports : port de 8,45 €, offert dès 199 €, et −5 % dès 4 HP identiques.</li>
+<li><strong>MDF en plaque entière</strong> : 16,36-16,76 €/m², contre 22-28 €/m² en petit format [C3 §4.1]. Il faut prévoir 2-4 traits de découpe en magasin pour le transport.</li>
+<li><strong>Peinture ou vinyle</strong> plutôt que placage : peinture 9-19 €/m², vinyle 7-22 €/m², placage chêne 61-90 €/m² [C3 §2]. Une finition hybride (placage sur L/C/R seulement) coûte 150-250 € en 7.2.4 médian.</li>
+</ul>
+<h3 id="82-ce-quil-ne-faut-pas-economiser">8.2 Ce qu'il ne faut pas économiser</h3>
+<p>[R7 §8 ; R6 §7 ; C4]</p>
+<ul>
+<li><strong>La mesure</strong> : sans micro, ni le filtre ni la correction de pièce ne peuvent être vérifiés.</li>
+<li><strong>Les HP de la centrale et des frontales</strong> : ce sont eux qui portent les dialogues et le timbre.</li>
+<li><strong>Le volume et l'ampli du caisson</strong> : un caisson sous-dimensionné ne se rattrape pas par l'égalisation [C4 §4.4].</li>
+<li><strong>L'impédance minimale</strong> : vérifier au DATS que le module d'impédance ne descend pas sous ≈ 3,2 Ω ; entre 3,1 et 3,4 Ω (centrale médiane du modèle : 3,15 Ω), activer le réglage 4 Ω de l'AVR, qui réduit la puissance disponible [C4 §2.2 ; C2 §5.1].</li>
+<li><strong>La sécurité 230 V</strong> : terre, fusible, isolation ; ou un bloc externe certifié.</li>
+<li><strong>La protection des HP</strong> en branche A (9-25 €), compatible BTL sur un classe D en pont (§3.6).</li>
+</ul>
+<h3 id="83-risques">8.3 Risques</h3>
+<p><strong>Le 230 V.</strong> Électrocution et incendie sont possibles : en branche A, en A-PC ambitieux, et en branche B dès qu'une plaque de caisson secteur est montée dans un coffret DIY, a fortiori une plaque DIY. Règle et variante sans 230 V : §3.7.</p>
+<p><strong>L'occasion (D10).</strong></p>
+<ul>
+<li><em>Pour l'AVR</em> : défauts HDMI connus selon les générations (§4.1), absence de garantie, firmware, licence Dirac non transférable (<strong>à vérifier</strong> au cas par cas). Il faut tester sur place toutes les entrées, toutes les sorties et la correction de pièce.</li>
+<li><em>Pour les HP</em> : les annonces de HP d'occasion sont rares et les paires appariées difficiles à trouver ; le gain est marginal [R7 §5].</li>
+</ul>
+<p><strong>Les achats hors UE (D11)</strong> [C5 §2 ; R7 §2.2 ; douane.gouv.fr] :</p>
+<ul>
+<li>depuis le 01/07/2026, les colis de 150 € ou moins paient un droit forfaitaire de <strong>3 € par catégorie d'article</strong> ;</li>
+<li>depuis le 01/11/2026, s'ajoutent <strong>2 € de frais de traitement par catégorie</strong>, quelle que soit la valeur ;</li>
+<li>la TVA de 20 % reste due (IOSS : TVA perçue à la commande) ;</li>
+<li>délais : 7-30 jours depuis la Chine, 1-3 semaines depuis les États-Unis (<strong>estimations</strong>) ; un retour coûte souvent plus que l'article [C5 §2.2].</li>
+</ul>
+<p>Le gain réel est <strong>nul à −25 %</strong> sur les HP et modules de marque, et de <strong>−30 à −50 %</strong> sur les cartes nues et la petite fourniture. Il n'y a pas de SAV en pratique, et des contrefaçons sur certaines puces (<strong>estimation</strong>). L'effet sur le système est de −9 à −20 € [S1v2 §5.2].</p>
+<p><strong>Risques de projet</strong></p>
+<ul>
+<li><strong>Ruptures de stock</strong> : SB13PFC25-4 indisponible jusqu'au 15/01/2027 [S2 V9] ; DATS V3 et GAB8 en derniers exemplaires.</li>
+<li><strong>Prix Jantzen</strong> peut-être hors taxes, soit +20-25 % possibles [S1v2, Hypothèses n° 2 ; C1 §8].</li>
+<li><strong>Archétypes de conception propre non validés par la mesure</strong> : leur rendu réel est une hypothèse.</li>
+</ul>
+<hr />
+<h2 id="9-points-ouverts-et-livrets-techniques">9. Points ouverts et livrets techniques</h2>
+<h3 id="91-points-ouverts">9.1 Points ouverts</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Point</th>
+<th>Effet possible</th>
+<th>Comment le lever</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Espace derrière le canapé (D3)</td>
+<td>5.x ou 7.x</td>
+<td>mesurer la pièce</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Nature du plafond : plaque de plâtre ou béton ; propriétaire ou locataire</td>
+<td>encastré possible ou non [C3 §1.1]</td>
+<td>inspection</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Hauteur libre sous l'écran</td>
+<td>type de centrale (§2.3)</td>
+<td>mesurer</td>
+</tr>
+<tr>
+<td>4</td>
+<td>GAB8 + Equalizer APO</td>
+<td>faisabilité de l'A-PC éco</td>
+<td>essai sur table : ≈ 106 € (GAB8 + bloc 24 V), ≈ 156 € câblé [S1v2 §3.7]</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Archétypes de conception propre</td>
+<td>qualité, impédance de la centrale médiane (3,15 Ω)</td>
+<td>simulation VituixCAD puis mesure DATS</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Prix des kits Jantzen, TTC ou HT</td>
+<td>+20-25 % sur les variantes publiées concernées</td>
+<td>demande au vendeur</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Valeur de revente des AVR (65 % retenus)</td>
+<td>chemin d'évolution (§7.3)</td>
+<td>suivre les annonces</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Dirac sur le Flex HT+ et cession de licence</td>
+<td>coût de la correction en branche A</td>
+<td>documentation miniDSP</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Contenu réel des packs Visaton (Nano Sat MK II)</td>
+<td>coût de la hauteur publiée éco</td>
+<td>fiche fournisseur</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Équivalence du classement allemand « B1 » (DIN 4102) des tissus avec le classement européen</td>
+<td>sécurité du traitement acoustique [C3 §3.3]</td>
+<td>fiche technique</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Disponibilité de l'X6800H, en rupture</td>
+<td>AVR ambitieux en 11 canaux</td>
+<td>suivi des prix</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="92-livrets-techniques-a-rediger-avant-dacheter">9.2 Livrets techniques à rédiger avant d'acheter</h3>
+<p>Livrets thématiques à rédiger pour l'orientation retenue (seuls ceux qui la concernent serviront), avec plans, nomenclature figée, schéma de câblage et protocole de mesure :</p>
+<ol>
+<li><strong>Livret coffrets</strong> : débits des panneaux par plaque entière, gabarits de découpe des HP, renforts, évents des caissons de 150 L.</li>
+<li><strong>Livret filtres</strong> : schéma de chaque filtre passif, ou fichier VituixCAD et plan de mesure DATS et REW.</li>
+<li><strong>Livret électronique (branche A)</strong> : schéma blocs, alimentation, protections, câblage des masses, mise en garde BTL, procédure de mise sous tension.</li>
+<li><strong>Livret AVR et réglages</strong> : affectation des canaux, sorties préampli, gestion des graves, réglage 4 Ω, correction de pièce, intégration de deux caissons.</li>
+<li><strong>Livret PC</strong> : configuration Windows, Equalizer APO (fichier de configuration commenté), test de chaque canal.</li>
+<li><strong>Livret hauteurs</strong> : pose en applique, encastrée ou up-firing ; précâblage.</li>
+</ol>
+<hr />
+<h2 id="annexe-a-application-des-decisions-d1-a-d20">Annexe A. Application des décisions D1 à D20</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Décision</th>
+<th>Contenu</th>
+<th>Application dans le rapport</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>Pièce de 20-30 m² (25 m² type)</td>
+<td>§1.2 ; tous les calculs de niveau et de caisson</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Toutes les options de hauteur comparées</td>
+<td>§6.2 ; §6.4 ; [S1v2 §4.2]</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Espace arrière inconnu : 5.x et 7.x</td>
+<td>§1.2 ; tableaux du §6.1</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>TV sur meuble, centrale basse, lobing à traiter</td>
+<td>§2.3</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Les deux niveaux d'écoute</td>
+<td>§1.4 ; §7.1</td>
+</tr>
+<tr>
+<td>D6</td>
+<td>Colonnes et bibliothèques, à format égal</td>
+<td>§2.5 ; §5</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>Conceptions publiées et propres</td>
+<td>§2.4 ; §6.2</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>Gammes uniformes et panachées</td>
+<td>§2.4 ; §5.2 (scénario optimisé) ; §7.1 (gammes mixtes)</td>
+</tr>
+<tr>
+<td>D9</td>
+<td>230 V accepté</td>
+<td>§3.7 ; variante sans 230 V chiffrée</td>
+</tr>
+<tr>
+<td>D10</td>
+<td>Occasion en variante</td>
+<td>§4.1 ; colonne « AVR occasion » ; §8.3</td>
+</tr>
+<tr>
+<td>D11</td>
+<td>Sourcing hors UE en variante</td>
+<td>§8.3 (douane, délais)</td>
+</tr>
+<tr>
+<td>D12</td>
+<td>Kit de mesure complet</td>
+<td>§2.6 ; inclus dans tous les totaux, sauf l'A-PC (UMIK-1 seul)</td>
+</tr>
+<tr>
+<td>D13</td>
+<td>PC de bureau, champ proche &lt; 1 m</td>
+<td>§4.3</td>
+</tr>
+<tr>
+<td>D14</td>
+<td>Peinture, vinyle, placage</td>
+<td>§8.1 ; [C3 §2]</td>
+</tr>
+<tr>
+<td>D15</td>
+<td>Chemin d'évolution chiffré</td>
+<td>§7.3</td>
+</tr>
+<tr>
+<td>D16</td>
+<td>Correction de pièce comparée</td>
+<td>§4.1</td>
+</tr>
+<tr>
+<td>D17</td>
+<td>Pas de limite de taille ni de bruit</td>
+<td>caissons reflex de 150 L (§6.2)</td>
+</tr>
+<tr>
+<td>D18</td>
+<td>Traitement acoustique en option</td>
+<td>§6.4</td>
+</tr>
+<tr>
+<td>D19</td>
+<td>Temps non valorisé</td>
+<td>heures indiquées, jamais converties en euros</td>
+</tr>
+<tr>
+<td>D20</td>
+<td>Markdown + page HTML privée</td>
+<td>ce fichier + page HTML privée</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="annexe-b-index-des-rapports-de-letude">Annexe B. Index des rapports de l'étude</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Fichier</th>
+<th>Objet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>01-recherches/R1-fondamentaux-roles-placement.md</td>
+<td>rôles, angles, caissons, niveaux</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>01-recherches/R2-conception-mecanique-acoustique.md</td>
+<td>Thiele-Small, charges, coffrets, logiciels</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>01-recherches/R3-electronique-filtrage-amplification-decodage.md</td>
+<td>filtres, amplis, DSP, décodage</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>01-recherches/R4-electronique-faire-acheter-recuperer.md</td>
+<td>verdicts bloc par bloc</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>01-recherches/R5-marche-commerce.md</td>
+<td>AVR, enceintes, barres de son, PC</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>01-recherches/R6-referentiel-diy-positionnement.md</td>
+<td>ratios DIY/commerce, mesures publiées</td>
+</tr>
+<tr>
+<td>R7</td>
+<td>01-recherches/R7-leviers-reduction-couts.md</td>
+<td>sourcing, douane, économies</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>01-recherches/R8-base-prix-bom.md</td>
+<td>base de prix des composants</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>01-recherches/C1-conceptions-publiees-format-egal.md</td>
+<td>kits publiés, colonnes ou bibliothèques</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>01-recherches/C2-avr-processeurs-correction.md</td>
+<td>AVR, processeurs, correction de pièce, occasion</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>01-recherches/C3-pose-hauteurs-finitions-traitement.md</td>
+<td>hauteurs, finitions, traitement, bois</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>01-recherches/C4-verifications-techniques-caissons-spl.md</td>
+<td>impédance, sensibilité, SPL, caissons</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>01-recherches/C5-pc-champ-proche-sourcing-230v.md</td>
+<td>PC de bureau, hors UE, 230 V</td>
+</tr>
+<tr>
+<td>S1v2</td>
+<td>02-synthese/S1v2-modele-financier-sensibilite.md (+ S1v2-modele-couts.csv)</td>
+<td>modèle de coûts de référence</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>02-synthese/S2-critique-completude.md</td>
+<td>critique, corrections, vérifications V1-V13</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="annexe-c-sources-primaires-principales">Annexe C. Sources primaires principales</h2>
+<p>Consultées en novembre-décembre 2026 ; le détail et les dates figurent dans les rapports cités.</p>
+<p><strong>Normes, guides et réglementation</strong></p>
+<ul>
+<li>Dolby, guides de placement Atmos (dont le guide 7.1.4 : dolby.com/siteassets/… 7_1_4_overhead_speaker_setup.pdf) [R1]</li>
+<li>ITU-R BS.775-3, disposition multicanale de référence (itu.int) [R1]</li>
+<li>Microsoft Learn, <em>Spatial sound</em> : <a href="https://learn.microsoft.com/windows/win32/coreaudio/spatial-sound">https://learn.microsoft.com/windows/win32/coreaudio/spatial-sound</a> [C5]</li>
+<li>EUR-Lex, directive 2014/35/UE « basse tension » : <a href="https://eur-lex.europa.eu/eli/dir/2014/35/oj">https://eur-lex.europa.eu/eli/dir/2014/35/oj</a> [C5]</li>
+<li>douane.gouv.fr, petits colis et droit forfaitaire de 3 € ; Commission européenne, communiqué sur le droit de 3 € [C5 ; R7]</li>
+</ul>
+<p><strong>Études et mesures</strong></p>
+<ul>
+<li>T. Welti, <em>Subwoofers: optimum number and locations</em> (Harman) : <a href="https://www.harman.com/Documents/multsubs.pdf">https://www.harman.com/Documents/multsubs.pdf</a> [R1]</li>
+<li>Audio Science Review, test du Denon AVR-X3900H [R5 ; C2]</li>
+<li>Erin's Audio Corner, mesures d'enceintes DIY et du commerce [R6]</li>
+<li>HCFR, fil de la colonne H218 [C1]</li>
+</ul>
+<p><strong>Prix qui pèsent dans les totaux</strong> (consultés le 04/12/2026 ; URL reprises de S1v2, section Sources)</p>
+<ul>
+<li>Denon X3900H 1 499 €, X4800H 2 049 €, X6800H 3 700 € : <a href="https://www.denon.com/fr-fr/product/x-series-av-receivers/avc-x3900h/AVCX3900H.html">https://www.denon.com/fr-fr/product/x-series-av-receivers/avc-x3900h/AVCX3900H.html</a> ; <a href="https://www.denon.com/fr-fr/product/av-receivers/avc-x4800h/AVCX4800H.html">https://www.denon.com/fr-fr/product/av-receivers/avc-x4800h/AVCX4800H.html</a> ; <a href="https://www.denon.com/fr-fr/product/av-receivers/avc-x6800h/AVCX6800H.html">https://www.denon.com/fr-fr/product/av-receivers/avc-x6800h/AVCX6800H.html</a> ; manuels : <a href="https://manuals.denon.com/AVCX3700H/EU/EN/RQIFSYwxiobdpg.php">https://manuals.denon.com/AVCX3700H/EU/EN/RQIFSYwxiobdpg.php</a> [C2]</li>
+<li>LDLC, X1800H 649 € : <a href="https://www.ldlc.com/fiche/PB00727550.html">https://www.ldlc.com/fiche/PB00727550.html</a> ; X2900H 990 € : <a href="https://www.ldlc.com/fiche/PB00745676.html">https://www.ldlc.com/fiche/PB00745676.html</a> ; Logitech Z906 : <a href="https://www.ldlc.com/fiche/PB00113078.html">https://www.ldlc.com/fiche/PB00113078.html</a> [C2 ; C5]</li>
+<li>miniDSP Flex HT+ 1 099 € : <a href="https://coolkidsaudio.com/en/products/minidsp-flex-ht-plus">https://coolkidsaudio.com/en/products/minidsp-flex-ht-plus</a> ; Tonewinner AT-200 1 190 € : <a href="https://www.audiophonics.fr/fr/dsp-processeurs-av/tonewinner-at-200-processeur-audio-video-preamplificateur-home-cinema-dolby-atmos-13-canaux-724-p-18282.html">https://www.audiophonics.fr/fr/dsp-processeurs-av/tonewinner-at-200-processeur-audio-video-preamplificateur-home-cinema-dolby-atmos-13-canaux-724-p-18282.html</a> [C2 ; S2]</li>
+<li>Dirac Live 319 / 269 € : <a href="https://www.hifiklubben.de/dirac-live-art-license-upgrade-modul/diracart/">https://www.hifiklubben.de/dirac-live-art-license-upgrade-modul/diracart/</a> ; lot 628,95 € : <a href="https://videosell.de/products/dirac-live-pacchetto-room-correction-bass-control">https://videosell.de/products/dirac-live-pacchetto-room-correction-bass-control</a> [C2]</li>
+<li>DATS V3 159,90 € : <a href="https://www.audiophonics.fr/fr/micros-de-mesure/dayton-audio-dats-v3-testeur-de-haut-parleur-p-14039.html">https://www.audiophonics.fr/fr/micros-de-mesure/dayton-audio-dats-v3-testeur-de-haut-parleur-p-14039.html</a> ; UMIK-1 109 € : <a href="https://www.audiophonics.fr/fr/micros-de-mesure/minidsp-umik-1-micro-de-mesure-usb-omnidirectionnel-a-faible-bruit-p-8269.html">https://www.audiophonics.fr/fr/micros-de-mesure/minidsp-umik-1-micro-de-mesure-usb-omnidirectionnel-a-faible-bruit-p-8269.html</a> ; Wondom GAB8 79 € : <a href="https://www.audiophonics.fr/fr/modules-amplificateurs/wondom-gab8-p-18755.html">https://www.audiophonics.fr/fr/modules-amplificateurs/wondom-gab8-p-18755.html</a> [S1v2 ; S2]</li>
+<li>KEF Q3 Meta 698 € : <a href="https://fr.kef.com/products/q3-meta">https://fr.kef.com/products/q3-meta</a> ; Polk XT20 / XT60 : <a href="https://www.kirstein.de/fr/HiFi/Enceintes-HiFi/Polk-Audio-Monitor-XT20.html">https://www.kirstein.de/fr/HiFi/Enceintes-HiFi/Polk-Audio-Monitor-XT20.html</a> [S1v2 ; S2 V12]</li>
+<li>Soundimports (HP SB Acoustics, Dayton, Satori ; SAM-300D ; Hypex) : <a href="https://www.soundimports.eu/en/audio-components/">https://www.soundimports.eu/en/audio-components/</a> [R8 ; S2]</li>
+<li>Jantzen Audio (diy-kits) ; Lautsprechershop (base des kits) [C1]</li>
+<li>MDF 25 mm (Castorama, 87,90 €) : <a href="https://www.castorama.fr/panneau-medium-244-x-122-cm-ep-25-mm-vendu-au-panneau-/3663602839682_CAFR.prd">https://www.castorama.fr/panneau-medium-244-x-122-cm-ep-25-mm-vendu-au-panneau-/3663602839682_CAFR.prd</a> ; MDF 18 mm (Brico Dépôt, 49,90 €) : <a href="https://www.bricodepot.fr/p/3663602839613/panneau-de-fibres-de-bois-mdf-l-2-44-m-x-l-1-22-m-x-ep-18-mm">https://www.bricodepot.fr/p/3663602839613/panneau-de-fibres-de-bois-mdf-l-2-44-m-x-l-1-22-m-x-ep-18-mm</a> ; autres panneaux et finitions (Leroy Merlin) [C3]</li>
+<li>Thomann : HP encastrables, câble FRNC, tissus acoustiques [C3]</li>
+</ul>
+<p><strong>Sources bloquées ou non lues</strong> : Mr Bricolage (erreur 403, MDF 22 mm) ; tarifs de découpe de Leroy Merlin et de Brico Dépôt, non publiés [C3 §4.3].</p></article></main>
+<footer class="band"><div class="wrap">Étude de faisabilité DIY, décembre 2026. Les rapports intermédiaires (R1–R8, C1–C5), le modèle de coûts et le journal de relecture sont dans le dépôt du projet. Prix en euros TTC, relevés en novembre-décembre 2026.</div></footer>
+<script>
+{
+const D={"eco": {"B_neuf": {"5.1": [1636, 499, "Denon AVC-S670H"], "7.1": [1828, 649, "Denon AVR-X1800H"], "7.2": [2251, 649, "Denon AVR-X1800H"], "5.1.2": [1876, 649, "Denon AVR-X1800H"], "5.1.4": [2064, 990, "Onkyo TX-NR7100 (Dirac inclus)"], "7.1.4": [2255, 1648, "Denon AVC-X3900H + ampli stereo 149"], "7.2.4": [2679, 1648, "Denon AVC-X3900H + ampli stereo 149"]}, "B_occ": {"5.1": [1636, 207, "X1500H occ."], "7.1": [1828, 360, "X2700H occ."], "7.2": [2251, 360, "X2700H occ."], "5.1.2": [1876, 360, "X2700H occ."], "5.1.4": [2064, 640, "AVC-X3700H occ."], "7.1.4": [2255, 700, "AVC-X3700H occ. + ampli stereo occ. 60"], "7.2.4": [2679, 700, "AVC-X3700H occ. + ampli stereo occ. 60"]}, "A": {"5.1": [1808, 360, "Denon X3400H/X3300W occ. (processeur 7 canaux)"], "7.1": [2148, 360, "Denon X3400H/X3300W occ. (processeur 7 canaux)"], "7.2": [2571, 360, "Denon X3400H/X3300W occ. (processeur 7 canaux)"], "5.1.2": [2197, 360, "Denon X3400H/X3300W occ. (processeur 7 canaux)"], "5.1.4": [2385, 640, "Denon AVC-X3700H occ. (mode Pre Amplifier, 11.2)"], "7.1.4": [2660, 640, "Denon AVC-X3700H occ. (mode Pre Amplifier, 11.2)"], "7.2.4": [3083, 640, "Denon AVC-X3700H occ. (mode Pre Amplifier, 11.2)"]}}, "med": {"B_neuf": {"5.1": [2862, 649, "Denon AVR-X1800H"], "7.1": [3349, 990, "Denon AVR-X2900H"], "7.2": [4154, 990, "Denon AVR-X2900H"], "5.1.2": [3257, 990, "Denon AVR-X2900H"], "5.1.4": [3601, 1390, "Onkyo TX-RZ30 (Dirac inclus)"], "7.1.4": [4088, 2198, "Denon AVC-X4800H + ampli stereo 149"], "7.2.4": [4893, 2198, "Denon AVC-X4800H + ampli stereo 149"]}, "B_occ": {"5.1": [2862, 428, "X2700H occ."], "7.1": [3349, 428, "X2700H occ."], "7.2": [4154, 428, "X2700H occ."], "5.1.2": [3257, 428, "X2700H occ."], "5.1.4": [3601, 660, "AVR-X4500H occ."], "7.1.4": [4088, 809, "AVR-X4500H occ. + ampli stereo neuf 149"], "7.2.4": [4893, 809, "AVR-X4500H occ. + ampli stereo neuf 149"]}, "A": {"5.1": [3199, 1099, "miniDSP Flex HT+ (8 sorties)"], "7.1": [3784, 1099, "miniDSP Flex HT+ (8 sorties)"], "7.2": [4589, 1099, "miniDSP Flex HT+ (8 sorties)"], "5.1.2": [3663, 1099, "miniDSP Flex HT+ (8 sorties)"], "5.1.4": [4129, 1190, "Tonewinner AT-200 (7.2.4, HDMI 2.0)"], "7.1.4": [4714, 1190, "Tonewinner AT-200 (7.2.4, HDMI 2.0)"], "7.2.4": [5519, 1190, "Tonewinner AT-200 (7.2.4, HDMI 2.0)"]}}, "amb": {"B_neuf": {"5.1": [5884, 2049, "Denon AVC-X4800H"], "7.1": [7208, 2049, "Denon AVC-X4800H"], "7.2": [8499, 2049, "Denon AVC-X4800H"], "5.1.2": [6838, 2049, "Denon AVC-X4800H"], "5.1.4": [7740, 2049, "Denon AVC-X4800H"], "7.1.4": [9065, 3700, "Denon AVC-X6800H (rupture au 04/12/2026)"], "7.2.4": [10355, 3700, "Denon AVC-X6800H (rupture au 04/12/2026)"]}, "B_occ": {"5.1": [5884, 1035, "AVC-X4700H occ."], "7.1": [7208, 1035, "AVC-X4700H occ."], "7.2": [8499, 1035, "AVC-X4700H occ."], "5.1.2": [6838, 1035, "AVC-X4700H occ."], "5.1.4": [7740, 1035, "AVC-X4700H occ."], "7.1.4": [9065, 1710, "AVC-X6700H occ."], "7.2.4": [10355, 1710, "AVC-X6700H occ."]}, "A": {"5.1": [7788, 1499, "Denon AVC-X3900H neuf en processeur (11.4)"], "7.1": [10310, 1499, "Denon AVC-X3900H neuf en processeur (11.4)"], "7.2": [11601, 1499, "Denon AVC-X3900H neuf en processeur (11.4)"], "5.1.2": [9037, 1499, "Denon AVC-X3900H neuf en processeur (11.4)"], "5.1.4": [10232, 1499, "Denon AVC-X3900H neuf en processeur (11.4)"], "7.1.4": [12754, 1499, "Denon AVC-X3900H neuf en processeur (11.4)"], "7.2.4": [14045, 1499, "Denon AVC-X3900H neuf en processeur (11.4)"]}}};
+const C=["5.1","7.1","7.2","5.1.2","5.1.4","7.1.4","7.2.4"];
+const st={g:"med",v:"B_neuf"};
+const eur=n=>n.toLocaleString("fr-FR")+" €";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rowsEl=document.getElementById("rows"),nt=document.getElementById("nt");
+function draw(){
+  const g=D[st.g]||{},set=g[st.v]||{};
+  let mx=0;for(const v in g)for(const c of C){const x=g[v][c];if(x)mx=Math.max(mx,x[0]+x[1]);}
+  rowsEl.innerHTML=C.map(c=>{const x=set[c];if(!x)return"";const t=x[0]+x[1];
+    return `<div class="row" title="${esc(x[2]||"")}"><span class="c">${c}</span><div class="bar"><span class="k" style="width:${x[0]/mx*100}%"></span><span class="a" style="width:${x[1]/mx*100}%"></span></div><span class="t">${eur(t)}</span></div>`}).join("");
+  const a=set["5.1"],b=set["7.2.4"];
+  if(a&&b){const p=Math.round(((b[0]+b[1])/(a[0]+a[1])-1)*100);
+    nt.textContent=`Du 5.1 au 7.2.4 : +${p} %. Part de l'AVR ou du décodeur en 7.2.4 : ${Math.round(b[1]/(b[0]+b[1])*100)} % (${b[2]}).`;}
+  for(const id of["g","v"])for(const btn of document.querySelectorAll(`#${id} button`))btn.setAttribute("aria-pressed",btn.dataset.v===st[id]);
+}
+for(const id of["g","v"])document.getElementById(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st[id]=b.dataset.v;draw();});
+draw();
+}
+</script>
+</body>
+</html>

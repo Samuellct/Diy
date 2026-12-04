@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enceintes DIY 5.1–7.2.4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work : rapport de faisabilité, sobre et dense, à la manière d'un bulletin économique
+   IDEA le bulletin de banque centrale : conclusion en tête, un graphique principal, colonne de chiffres réglée
+   PICTURE barres empilées du coût total par configuration (enceintes DIY + AVR/décodeur), gamme et variante au choix
+   COLOUR blanc, encre #14161a, sarcelle profonde #0b5d63 pour la part DIY, gris pour l'AVR ; nuit #0d1416
+   TYPE Libre Caslon Text pour les titres + Inter pour le texte
+   LAYOUT titre en travers ; deux tiers graphique, un tiers colonne de chiffres ; pile sous 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ecec);--mute:light-dark(#5b6268,#9aa6a8);--rule:light-dark(#d9dddf,#26343a);--teal:light-dark(#0b5d63,#4fb3b9);--avr:light-dark(#b9c2c6,#4a5a60);--soft:light-dark(#eef4f4,#132024)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,48px);margin:0 0 14px;max-width:30ch}
+.lede{font-size:17px;max-width:70ch;margin:0 0 28px;color:var(--ink)}
+.lede b{color:var(--teal)}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);border-top:2px solid var(--ink);padding-top:20px}
+.chart h2{font-size:21px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:16px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.seg button{font:500 14px Inter,sans-serif;min-height:40px;padding:0 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.rows{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) 78px;align-items:center;gap:10px;font-size:14px}
+.row .c{font-weight:600}
+.bar{display:flex;height:26px;background:var(--soft);border-radius:3px;overflow:hidden}
+.bar span{display:block;height:100%;transition:width .45s ease}
+.bar .k{background:var(--teal)}
+.bar .a{background:var(--avr)}
+.row .t{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.facts{border-left:1px solid var(--rule);padding-left:clamp(16px,2vw,28px)}
+.facts h2{font-size:19px;margin:0 0 10px}
+.fact{border-top:1px solid var(--rule);padding:12px 0}
+.fact .n{font-family:"Libre Caslon Text",Georgia,serif;font-size:clamp(24px,2.6vw,30px);font-weight:700;color:var(--teal);white-space:nowrap}
+.fact p{margin:2px 0 0;font-size:14px}
+nav.toc{position:sticky;top:0;z-index:2;background:var(--bg);border-block:1px solid var(--rule);display:flex;gap:4px 18px;overflow-x:auto;padding:10px max(5vw,16px);font-size:14px;white-space:nowrap}
+nav.toc a{color:var(--ink);text-decoration:none;flex:none;padding:4px 0}
+nav.toc a:hover{color:var(--teal);text-decoration:underline}
+@media(max-width:900px){nav.toc{position:static;flex-wrap:wrap;white-space:normal}}
+article{max-width:860px;margin:0 auto}
+article h2{font-size:clamp(24px,2.8vw,32px);margin:48px 0 12px;padding-top:16px;border-top:2px solid var(--ink)}
+article h3{font-size:20px;margin:32px 0 8px}
+article p,article li{max-width:72ch;overflow-wrap:anywhere}
+article a{color:var(--teal);overflow-wrap:anywhere}
+article hr{border:0;border-top:1px solid var(--rule);margin:32px 0}
+article code{font-size:14px;background:var(--soft);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+article em{color:var(--mute)}
+article strong{color:var(--ink)}
+.scroll{overflow-x:auto;margin:16px 0 22px;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+footer{color:var(--mute);font-size:13px;border-top:1px solid var(--rule)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.facts{border-left:0;padding-left:0}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.row{grid-template-columns:44px minmax(0,1fr) 66px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.bar span{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<h1>Enceintes home-cinéma DIY : faisables, mais l'économie dépend du format et du nombre de canaux</h1>
+<p class="lede">Un amateur outillé peut construire tout le système, du 5.1 au 7.2.4. Il reste deux limites. Le décodage <b>Dolby Atmos et DTS:X</b> demande un ampli A/V ou un processeur du commerce. Face au commerce, le DIY gagne surtout <b>sur les colonnes et les grands systèmes</b> ; en entrée de gamme, il ne gagne rien. Ce rapport ne recommande aucune des trois orientations.</p>
+<div class="top">
+<section class="chart" aria-labelledby="ch">
+<h2 id="ch">Avec un AVR neuf, le coût double du 5.1 au 7.2.4 : chaque canal ajoute des enceintes et fait monter la classe d'AVR</h2>
+<p class="sub">Coût complet par configuration, en euros TTC. Base : bibliothèques en conception propre, niveau salon, hauteurs en applique, kit de mesure inclus. Source : modèle S1 v2.</p>
+<div class="ctrl">
+<div class="seg" role="group" aria-label="Gamme" id="g"><button data-v="eco">Éco</button><button data-v="med">Médian</button><button data-v="amb">Ambitieux</button></div>
+<div class="seg" role="group" aria-label="Variante" id="v"><button data-v="B_neuf">B + AVR neuf</button><button data-v="B_occ">B + AVR occasion</button><button data-v="A">A préamplifié</button></div>
+</div>
+<div class="rows" id="rows"></div>
+<div class="legend"><span><i style="background:var(--teal)"></i>Enceintes, caissons et électronique DIY</span><span><i style="background:var(--avr)"></i>AVR ou décodeur du commerce</span></div>
+<p class="note" id="nt"></p>
+</section>
+<aside class="facts" aria-label="Chiffres clés">
+<h2>Ce qui fait le prix</h2>
+<div class="fact"><div class="n">+77 à +103 %</div><p><b>Nombre de canaux</b> : du 5.1 au 7.2.4, avec la classe d'AVR qu'il impose.</p></div>
+<div class="fact"><div class="n">+47 à +54 %</div><p><b>Gamme des haut-parleurs</b> des satellites, de médiane à ambitieuse.</p></div>
+<div class="fact"><div class="n">+14 à +74 %</div><p><b>Niveau de référence</b> cinéma au lieu du niveau salon, en gamme médiane.</p></div>
+<div class="fact"><div class="n">&lt; 10 %</div><p>Chacun : finition, pose des hauteurs, achats hors UE, gammes mixtes.</p></div>
+</aside>
+</div>
+</div>
+</header>
+<nav class="toc" aria-label="Sections"><!--NAV--></nav>
+<main class="band"><article><!--BODY--></article></main>
+<footer class="band"><div class="wrap">Étude de faisabilité DIY, décembre 2026. Les rapports intermédiaires (R1–R8, C1–C5), le modèle de coûts et le journal de relecture sont dans le dépôt du projet. Prix en euros TTC, relevés en novembre-décembre 2026.</div></footer>
+<script>
+{
+const D=/*DATA*/;
+const C=["5.1","7.1","7.2","5.1.2","5.1.4","7.1.4","7.2.4"];
+const st={g:"med",v:"B_neuf"};
+const eur=n=>n.toLocaleString("fr-FR")+" €";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rowsEl=document.getElementById("rows"),nt=document.getElementById("nt");
+function draw(){
+  const g=D[st.g]||{},set=g[st.v]||{};
+  let mx=0;for(const v in g)for(const c of C){const x=g[v][c];if(x)mx=Math.max(mx,x[0]+x[1]);}
+  rowsEl.innerHTML=C.map(c=>{const x=set[c];if(!x)return"";const t=x[0]+x[1];
+    return `<div class="row" title="${esc(x[2]||"")}"><span class="c">${c}</span><div class="bar"><span class="k" style="width:${x[0]/mx*100}%"></span><span class="a" style="width:${x[1]/mx*100}%"></span></div><span class="t">${eur(t)}</span></div>`}).join("");
+  const a=set["5.1"],b=set["7.2.4"];
+  if(a&&b){const p=Math.round(((b[0]+b[1])/(a[0]+a[1])-1)*100);
+    nt.textContent=`Du 5.1 au 7.2.4 : +${p} %. Part de l'AVR ou du décodeur en 7.2.4 : ${Math.round(b[1]/(b[0]+b[1])*100)} % (${b[2]}).`;}
+  for(const id of["g","v"])for(const btn of document.querySelectorAll(`#${id} button`))btn.setAttribute("aria-pressed",btn.dataset.v===st[id]);
+}
+for(const id of["g","v"])document.getElementById(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st[id]=b.dataset.v;draw();});
+draw();
+}
+</script>
+</body>
+</html>
