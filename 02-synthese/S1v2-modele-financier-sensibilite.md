@@ -11,7 +11,7 @@
 3. **Branche A active** : de la parité à +22 % face à B + AVR neuf en 5.x (éco ≈ +1-2 %, médian +7 à +22 %, ambitieux +17 à +28 %). En 7.x.4, elle est moins chère en éco et en médian (−5 à −15 %), mais seulement parce que son décodeur est d'occasion (éco) ou chinois (médian). Face à B + AVR d'occasion, A coûte toujours plus cher, de **+320 à +3 566 €**.
 4. **A-PC bureau en champ proche** (D13, 5.1 / 7.1, sans Atmos) : **570 / 1 002 / 2 630 €** en 5.1 et **639 / 1 147 / 2 961 €** en 7.1, micro compris.
 5. **Paramètres dominants** : (i) **le nombre de canaux et la classe d'AVR qu'il impose** : du 5.1 au 7.2.4, **+2 192 à +6 122 € (+77 à +103 %)** ; (ii) **la gamme des HP des satellites** : +47 à +54 % vers l'ambitieux, −13 à −15 % vers l'éco ; (iii) **le niveau d'écoute (D5)** : la référence coûte **+57 % en 5.1.2 médian** et +14 % en 7.2.4 médian. Viennent ensuite le poste AVR (gamme, neuf ou occasion : −20 à +25 %) et la conception publiée (+13 %).
-6. **Face au commerce à format égal** (gamme médiane, enceintes seules) : en **bibliothèques**, le DIY va de **−18 à +11 %** en conception propre et de **+1 à +29 %** en conception publiée, soit la parité ou un surcoût. En **colonnes**, il économise **10 à 27 %** (propre) et **4 à 18 %** (publiée). En éco, le DIY est toujours plus cher que Polk XT (+33 à +94 %). En ambitieux, il est 16 à 40 % moins cher que KEF R Meta, mais plus cher que Focal Aria Evo X (+4 à +60 %).
+6. **Face au commerce à format égal** (gamme médiane, enceintes seules) : en **bibliothèques**, le DIY va de **−18 à +11 %** en conception propre et de **−3 à +29 %** en conception publiée, soit la parité ou un surcoût. En **colonnes**, il économise **8 à 28 %** (propre) et va de **−20 à +1 %** (publiée). En éco, le DIY est toujours plus cher que Polk XT (+33 à +94 %). En ambitieux, il est 16 à 40 % moins cher que KEF R Meta, mais plus cher que Focal Aria Evo X (+4 à +64 %).
 7. **Scénario optimisé 7.2.4, avec le même AVR d'occasion des deux côtés** : **4 931 €**, soit −20 à −25 % face aux lignes M2 et M1 en bibliothèques. En colonnes, il ressort à **5 144 €** (−27 à −31 %). En 5.1, l'écart tombe à −2 / −12 %. Le « −50 % » de la v1 venait d'une comparaison asymétrique.
 8. **Évolution 5.1 → 5.1.2 → 7.2.4 (D15), gamme médiane** : acheter un AVR 11 canaux neuf d'emblée revient à **7 141 €** cumulés, contre 7 369-7 488 € si l'on remplace l'AVR (revente estimée à 65 %). Avec un 11 canaux d'occasion dès le départ, le cumul tombe à **5 752 €**. L'achat direct d'un 7.2.4 neuf coûte 7 091 €.
 
@@ -182,7 +182,7 @@ En ambitieux, le kit 5.1 v2 (5 884 €) est moins cher que celui de la v1 (7 189
 | 7.1.4 | éco / médian / ambitieux | 2 255 / 4 088 / 9 065 € | 2 596 / 4 989 / 11 526 € | 2 397 / 4 312 / 10 500 € | 2 874 / 4 970 / 11 958 € |
 | 7.2.4 | éco / médian / ambitieux | 2 679 / 4 893 / 10 355 € | 3 019 / 5 794 / 12 816 € | 2 820 / 5 118 / 11 790 € | 3 297 / 5 775 / 13 248 € |
 
-**Lecture** : la conception publiée ajoute **+11 à +24 % au kit** (+13 % au système en médian), surtout par les filtres (kits Jantzen à 102-273 € par enceinte) et la centrale. Les colonnes ajoutent **+5 à +9 %** en éco et en médian. En médian publié, la colonne Troels SBA 861 PFCR coûte même un peu moins cher que la bibliothèque SBA 61-MFC.
+**Lecture** : la conception publiée ajoute **+4 à +27 % au kit** (+10 à +27 % en bibliothèques, +4 à +23 % en colonnes ; +6 à +16 % au système en médian, +13 % sur les deux références du §5), surtout par les filtres (kits Jantzen à 102-273 € par enceinte) et la centrale. En conception propre, les colonnes ajoutent **+5 à +9 %** en éco et en médian. En médian publié, la colonne Troels SBA 861 PFCR coûte même un peu moins cher que la bibliothèque SBA 61-MFC.
 
 ### 3.5 Détail poste par poste (B + AVR neuf, bibliothèques, conception propre)
 
@@ -209,7 +209,7 @@ En ambitieux, le kit 5.1 v2 (5 884 €) est moins cher que celui de la v1 (7 189
 | AVR neuf | 499 € | 649 € | 2 049 € | 1 648 € | 2 198 € | 3 700 € |
 | **Total** | **2 135 €** | **3 511 €** | **7 933 €** | **4 327 €** | **7 091 €** | **14 055 €** |
 
-Arrondis à l'euro ; les montants au centime sont dans le CSV. **Lecture** : l'AVR reste le premier poste en éco et en médian (19-38 % du total). Les caissons (HP + plaque + coffret) pèsent 15-21 %. La mesure complète représente 15-20 % d'un kit éco, mais moins de 5 % d'un système médian ou ambitieux.
+Arrondis à l'euro ; les montants au centime sont dans le CSV. **Lecture** : l'AVR est le premier poste en éco, et en médian à partir du 5.1.4 (en 5.1, 7.1, 7.2 et 5.1.2 médian, le poste HP le dépasse). Sur les 14 configurations éco et médian du CSV (B + AVR neuf, bibliothèques, propre), il pèse 19-42 % du total (19-38 % sur les six colonnes ci-dessus). Les caissons (HP + plaque + coffret) pèsent 10-29 % selon leur nombre (15-21 % sur les six colonnes). La mesure complète représente 12-20 % d'un kit éco, 4-9 % d'un système médian et 2-4 % d'un système ambitieux.
 
 ### 3.6 Branche A : électronique et écart avec B
 
@@ -355,6 +355,8 @@ Sur la Réf. 1 (5.1.2 médian), l'ordre change en tête : **niveau référence +
 2. **La gamme des HP des satellites** (et les filtres qui vont avec) : +47 à +54 % vers l'ambitieux, −13 à −15 % vers l'éco. La baisse est faible parce que l'AVR, les caissons et la mesure ne baissent pas.
 3. **Le niveau d'écoute visé (D5).** La référence change de catégorie : 2e boomer par canal, AVR à pré-sorties + ampli externe, et 2 à 3 caissons. Elle coûte **+57 à +120 %** en 5.x éco et médian, mais seulement +8 à +14 % en 7.2.4 médian et ambitieux : l'AVR 11 canaux a déjà des pré-sorties et les deux caissons sont déjà comptés.
 
+**Note : écart avec C4 §5.3 en 7.2.4 médian.** Le +988 € du modèle ne se compare pas à la fourchette « +1 400 à +2 800 € en médian » de C4. Cette fourchette réunit trois cas, calculés sur les bases de S1 v1 (3 003 € et 6 359 €) : 5.1 B ≈ +2 800 €, 7.2.4 B ≈ +1 930 €, branche A 7.2.4 ≈ +1 400 €. Le point de comparaison est donc ≈ +1 930 €. L'écart de ≈ 940 € vient de trois hypothèses différentes, toutes des **estimations** : (i) **amplification, ≈ −595 €** : C4 garde l'X4800H et remplace l'ampli stéréo de 149 € par un ampli DIY 11 canaux à ≈ 800 € (+650 €) ; le modèle passe à l'X3900H (pré-sorties 11.4, 1 499 €) avec un ampli DIY 11 canaux à 754 €, soit 2 253 € contre 2 198 € (+55 €) ; (ii) **caissons, ≈ −166 €** : la base v2 compte déjà 2 reflex de 150 L, alors que C4 partait des 2 clos de 65 L de S1 v1 ; (iii) **enceintes, ≈ −220 €** : le modèle n'ajoute pas de boomer à la centrale, déjà en 3 voies (D4), et compte ≈ 51 € par hauteur au lieu de ≈ 60 € (+889 € de HP, filtres, bois et colle, contre ≈ 1 110 €). Les aléas de 5 % ajoutent 44 €. Sur les autres cas, le modèle est proche de C4 en 5.1 B (+2 583 € contre ≈ +2 800 €) et plus bas en branche A 7.2.4 (+871 € contre ≈ +1 400 €). Le modèle n'est pas modifié : l'écart vient de choix d'AVR et de base, pas d'une erreur de calcul.
+
 Le **poste AVR** (gamme, neuf ou occasion) suit de près : −20 à +25 %. La **conception publiée** pèse +13 %. Tous les postes « artisanaux » (bois, finitions hors placage, borniers, câble, hors UE, mode de pose des hauteurs en éco et en médian) restent **sous 5 %** chacun.
 
 ---
@@ -390,13 +392,13 @@ Le **poste AVR** (gamme, neuf ou occasion) suit de près : −20 à +25 %. La **
 | 7.2.4 | amb. | bib. | 10 355 € | 12 816 € | H2 8 235 € | +26 % / +56 % | H1 16 210 € | −36 % / −21 % |
 | 7.2.4 | amb. | col. | 11 790 € | 13 248 € | H2 10 240 € | +15 % / +29 % | H1 19 212 € | −39 % / −31 % |
 
-Les lignes 5.1.2 / 7.1.4 en éco et en ambitieux, ainsi que 7.1, 7.2 et 5.1.4, figurent dans le CSV (bloc « commerce »).
+Les lignes 5.1.2 / 7.1.4 en éco et en ambitieux, ainsi que 7.1, 7.2 et 5.1.4, figurent dans le CSV (bloc « commerce ») ; les fourchettes ci-dessous portent sur ses 7 configurations, pas sur le seul tableau.
 
 **Lecture**
-- **Médian, bibliothèques** : de **−18 à +11 %** en conception propre, de **+1 à +29 %** en conception publiée. Avec un résultat mesuré, le DIY est **à parité ou plus cher**. L'avantage apparaît avec le nombre de canaux secondaires (7.x.4).
-- **Médian, colonnes** : de **−10 à −27 %** (propre) et de **−4 à −18 %** (publiée). Une colonne du commerce coûte 2,1 à 2,8 fois la bibliothèque de la même ligne ; en DIY, le rapport est de 1,0 à 1,5.
+- **Médian, bibliothèques** : de **−18 à +11 %** en conception propre, de **−3 à +29 %** en conception publiée. Avec un résultat mesuré, le DIY est **à parité ou plus cher**. L'avantage apparaît avec le nombre de canaux secondaires (7.x.4).
+- **Médian, colonnes** : de **−8 à −28 %** (propre) et de **−20 à +1 %** (publiée). Une colonne du commerce coûte 2,1 à 2,8 fois la bibliothèque de la même ligne ; en DIY, le rapport est de 1,0 à 1,5.
 - **Éco** : le DIY est toujours plus cher que Polk XT (+33 à +94 %). Face à Klipsch R, il va de −22 % (colonnes, 7.1.4 propre) à +43 % (bibliothèques, 5.1 publiée).
-- **Ambitieux** : le DIY est 16 à 40 % moins cher que KEF R Meta, mais 4 à 60 % plus cher que Focal Aria Evo X.
+- **Ambitieux** : le DIY est 16 à 40 % moins cher que KEF R Meta, mais 4 à 64 % plus cher que Focal Aria Evo X.
 - **Système complet** (CSV) : l'AVR étant le même des deux côtés, il dilue l'écart. Par exemple, en 7.2.4 médian bibliothèques propre : −11 % (M1) et −6 % (M2) avec AVR neuf, −13 % et −8 % avec le même AVR d'occasion.
 - **Face à un commerce entièrement d'occasion** (estimation à 60 % du neuf), le DIY médian (système complet, AVR d'occasion) est toujours plus cher (+16 à +90 %).
 - **Caisson** : le caisson médian DIY (745 €, ≈ 110 dB à 25 Hz au canapé) coûte autant que le SVS SB-1000 Pro (749 €) et plus que le Klipsch RP-1000SW (590 €). Le gain se mesure en performance par euro, pas en prix.
