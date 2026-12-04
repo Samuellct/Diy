@@ -1,0 +1,318 @@
+bloc;ref;code;libelle;base;valeur;delta_eur;delta_pct
+levier;5.1.2 med B+AVR neuf bib propre;sat_amb;Gamme des HP de tous les satellites -> ambitieux (archetypes);4247.35;6550.65;2303.3;54.2
+levier;5.1.2 med B+AVR neuf bib propre;sat_eco;Gamme des HP de tous les satellites -> economique;4247.35;3616.35;-631.0;-14.9
+levier;5.1.2 med B+AVR neuf bib propre;ref;Niveau reference 105 dB / LFE 115 dB au lieu du niveau salon (D5);4247.35;6684.53;2437.18;57.4
+levier;5.1.2 med B+AVR neuf bib propre;pub;Conception publiee (kits Troels/Lautsprechershop) au lieu de propre (D7);4247.35;4786.18;538.84;12.7
+levier;5.1.2 med B+AVR neuf bib propre;pub_col;Conception publiee + frontales colonnes;4247.35;4766.86;519.51;12.2
+levier;5.1.2 med B+AVR neuf bib propre;col;Frontales colonnes 2,5 voies au lieu de bibliotheques (D6);4247.35;4471.61;224.26;5.3
+levier;5.1.2 med B+AVR neuf bib propre;mixte;Design mixte : LCR median, surround et hauteurs economiques (D8);4247.35;3990.52;-256.83;-6.0
+levier;5.1.2 med B+AVR neuf bib propre;avr_occ;AVR d'occasion (prix conclus estimes) au lieu de neuf (D10);4247.35;3684.85;-562.5;-13.2
+levier;5.1.2 med B+AVR neuf bib propre;avr_amb;Gamme d'AVR -> ambitieuse;4247.35;5306.35;1059.0;24.9
+levier;5.1.2 med B+AVR neuf bib propre;avr_eco;Gamme d'AVR -> economique;4247.35;3906.35;-341.0;-8.0
+levier;5.1.2 med B+AVR neuf bib propre;promo;AVR neuf en promotion de fin d'annee (-15 %);4247.35;4098.85;-148.5;-3.5
+levier;5.1.2 med B+AVR neuf bib propre;dirac;"Dirac Live payant (correction 319 EUR ; +Bass Control 629 EUR si X3900H+) (D16)";4247.35;4566.35;319.0;7.5
+levier;5.1.2 med B+AVR neuf bib propre;A;Branche A active (DSP + amplis DIY + decodeur) au lieu de B + AVR neuf;4247.35;4761.71;514.36;12.1
+levier;5.1.2 med B+AVR neuf bib propre;sub_amb;Gamme des caissons -> ambitieuse;4247.35;4557.93;310.58;7.3
+levier;5.1.2 med B+AVR neuf bib propre;sub_eco;Gamme des caissons -> economique;4247.35;3897.7;-349.65;-8.2
+levier;5.1.2 med B+AVR neuf bib propre;sub_plus;Un caisson de plus (D17);4247.35;5052.78;805.43;19.0
+levier;5.1.2 med B+AVR neuf bib propre;h_enc;Hauteurs encastrees au plafond (D2);4247.35;4222.8;-24.55;-0.6
+levier;5.1.2 med B+AVR neuf bib propre;h_gou;Hauteurs en applique + goulotte (D2);4247.35;4320.85;73.5;1.7
+levier;5.1.2 med B+AVR neuf bib propre;h_mur;Hauteurs murales hautes (D2);4247.35;4234.08;-13.27;-0.3
+levier;5.1.2 med B+AVR neuf bib propre;h_updiy;Hauteurs up-firing DIY, non certifiables (D2);4247.35;4118.58;-128.77;-3.0
+levier;5.1.2 med B+AVR neuf bib propre;h_upcom;Hauteurs up-firing du commerce (D2);4247.35;4304.17;56.83;1.3
+levier;5.1.2 med B+AVR neuf bib propre;placage;Finition placage chene au lieu du vinyle (D14);4247.35;4575.37;328.02;7.7
+levier;5.1.2 med B+AVR neuf bib propre;peinture;Finition peinture au lieu du vinyle (D14);4247.35;4232.66;-14.69;-0.3
+levier;5.1.2 med B+AVR neuf bib propre;bouleau;Bois : contreplaque bouleau (negoce);4247.35;4461.9;214.55;5.1
+levier;5.1.2 med B+AVR neuf bib propre;mdf_plaque;Bois : MDF en plaque entiere;4247.35;4225.02;-22.33;-0.5
+levier;5.1.2 med B+AVR neuf bib propre;hors_ue;Sourcing hors UE pour la petite fourniture (D11);4247.35;4238.68;-8.67;-0.2
+levier;5.1.2 med B+AVR neuf bib propre;mes_red;Mesure reduite (UMIK-1 seul, sans DATS ni LCR-metre) (D12);4247.35;4037.45;-209.9;-4.9
+levier;5.1.2 med B+AVR neuf bib propre;plaque_diy;Plaques de caisson DIY (150 EUR au lieu de 250 EUR);4247.35;4142.4;-104.95;-2.5
+levier;5.1.2 med B+AVR neuf bib propre;mtm;Centrale MTM couchee (lobing non traite) au lieu de 3 voies (D4);4247.35;4095.58;-151.77;-3.6
+levier;5.1.2 med B+AVR neuf bib propre;frnc;Cable HP encastrable FRNC partout;4247.35;4326.93;79.58;1.9
+levier;7.2.4 med B+AVR neuf bib propre;sat_amb;Gamme des HP de tous les satellites -> ambitieux (archetypes);7091.42;10423.42;3332.01;47.0
+levier;7.2.4 med B+AVR neuf bib propre;sat_eco;Gamme des HP de tous les satellites -> economique;7091.42;6203.59;-887.83;-12.5
+levier;7.2.4 med B+AVR neuf bib propre;ref;Niveau reference 105 dB / LFE 115 dB au lieu du niveau salon (D5);7091.42;8079.67;988.25;13.9
+levier;7.2.4 med B+AVR neuf bib propre;pub;Conception publiee (kits Troels/Lautsprechershop) au lieu de propre (D7);7091.42;7992.5;901.08;12.7
+levier;7.2.4 med B+AVR neuf bib propre;pub_col;Conception publiee + frontales colonnes;7091.42;7973.18;881.76;12.4
+levier;7.2.4 med B+AVR neuf bib propre;col;Frontales colonnes 2,5 voies au lieu de bibliotheques (D6);7091.42;7315.67;224.26;3.2
+levier;7.2.4 med B+AVR neuf bib propre;mixte;Design mixte : LCR median, surround et hauteurs economiques (D8);7091.42;6577.76;-513.66;-7.2
+levier;7.2.4 med B+AVR neuf bib propre;avr_occ;AVR d'occasion (prix conclus estimes) au lieu de neuf (D10);7091.42;5702.42;-1389.0;-19.6
+levier;7.2.4 med B+AVR neuf bib propre;avr_amb;Gamme d'AVR -> ambitieuse;7091.42;8593.42;1502.0;21.2
+levier;7.2.4 med B+AVR neuf bib propre;avr_eco;Gamme d'AVR -> economique;7091.42;6541.42;-550.0;-7.8
+levier;7.2.4 med B+AVR neuf bib propre;promo;AVR neuf en promotion de fin d'annee (-15 %);7091.42;6761.72;-329.7;-4.6
+levier;7.2.4 med B+AVR neuf bib propre;dirac;"Dirac Live payant (correction 319 EUR ; +Bass Control 629 EUR si X3900H+) (D16)";7091.42;7720.37;628.95;8.9
+levier;7.2.4 med B+AVR neuf bib propre;A;Branche A active (DSP + amplis DIY + decodeur) au lieu de B + AVR neuf;7091.42;6709.2;-382.22;-5.4
+levier;7.2.4 med B+AVR neuf bib propre;sub_amb;Gamme des caissons -> ambitieuse;7091.42;7712.57;621.15;8.8
+levier;7.2.4 med B+AVR neuf bib propre;sub_eco;Gamme des caissons -> economique;7091.42;6392.12;-699.3;-9.9
+levier;7.2.4 med B+AVR neuf bib propre;sub_plus;Un caisson de plus (D17);7091.42;7896.85;805.43;11.4
+levier;7.2.4 med B+AVR neuf bib propre;sub_moins;Un caisson de moins;7091.42;6285.98;-805.43;-11.4
+levier;7.2.4 med B+AVR neuf bib propre;h_enc;Hauteurs encastrees au plafond (D2);7091.42;7058.07;-33.35;-0.5
+levier;7.2.4 med B+AVR neuf bib propre;h_gou;Hauteurs en applique + goulotte (D2);7091.42;7238.42;147.0;2.1
+levier;7.2.4 med B+AVR neuf bib propre;h_mur;Hauteurs murales hautes (D2);7091.42;7064.87;-26.54;-0.4
+levier;7.2.4 med B+AVR neuf bib propre;h_updiy;Hauteurs up-firing DIY, non certifiables (D2);7091.42;6833.87;-257.54;-3.6
+levier;7.2.4 med B+AVR neuf bib propre;h_upcom;Hauteurs up-firing du commerce (D2);7091.42;7257.57;166.15;2.3
+levier;7.2.4 med B+AVR neuf bib propre;placage;Finition placage chene au lieu du vinyle (D14);7091.42;7623.56;532.14;7.5
+levier;7.2.4 med B+AVR neuf bib propre;peinture;Finition peinture au lieu du vinyle (D14);7091.42;7073.32;-18.09;-0.3
+levier;7.2.4 med B+AVR neuf bib propre;bouleau;Bois : contreplaque bouleau (negoce);7091.42;7392.4;300.98;4.2
+levier;7.2.4 med B+AVR neuf bib propre;mdf_plaque;Bois : MDF en plaque entiere;7091.42;7060.09;-31.33;-0.4
+levier;7.2.4 med B+AVR neuf bib propre;hors_ue;Sourcing hors UE pour la petite fourniture (D11);7091.42;7071.49;-19.93;-0.3
+levier;7.2.4 med B+AVR neuf bib propre;mes_red;Mesure reduite (UMIK-1 seul, sans DATS ni LCR-metre) (D12);7091.42;6881.52;-209.9;-3.0
+levier;7.2.4 med B+AVR neuf bib propre;plaque_diy;Plaques de caisson DIY (150 EUR au lieu de 250 EUR);7091.42;6881.52;-209.89;-3.0
+levier;7.2.4 med B+AVR neuf bib propre;mtm;Centrale MTM couchee (lobing non traite) au lieu de 3 voies (D4);7091.42;6939.65;-151.77;-2.1
+levier;7.2.4 med B+AVR neuf bib propre;frnc;Cable HP encastrable FRNC partout;7091.42;7228.05;136.64;1.9
+canaux;5.1 eco B+AVR neuf;5.1;structure 5.1;2134.61;2134.61;0.0;0.0
+canaux;5.1 eco B+AVR neuf;7.1;structure 7.1;2134.61;2476.53;341.92;16.0
+canaux;5.1 eco B+AVR neuf;7.2;structure 7.2;2134.61;2899.81;765.19;35.8
+canaux;5.1 eco B+AVR neuf;5.1.2;structure 5.1.2;2134.61;2524.81;390.2;18.3
+canaux;5.1 eco B+AVR neuf;5.1.4;structure 5.1.4;2134.61;3053.51;918.9;43.0
+canaux;5.1 eco B+AVR neuf;7.1.4;structure 7.1.4;2134.61;3903.43;1768.82;82.9
+canaux;5.1 eco B+AVR neuf;7.2.4;structure 7.2.4;2134.61;4326.71;2192.09;102.7
+canaux;5.1 med B+AVR neuf;5.1;structure 5.1;3510.61;3510.61;0.0;0.0
+canaux;5.1 med B+AVR neuf;7.1;structure 7.1;3510.61;4339.01;828.4;23.6
+canaux;5.1 med B+AVR neuf;7.2;structure 7.2;3510.61;5144.45;1633.83;46.5
+canaux;5.1 med B+AVR neuf;5.1.2;structure 5.1.2;3510.61;4247.35;736.73;21.0
+canaux;5.1 med B+AVR neuf;5.1.4;structure 5.1.4;3510.61;4990.58;1479.97;42.2
+canaux;5.1 med B+AVR neuf;7.1.4;structure 7.1.4;3510.61;6285.98;2775.37;79.1
+canaux;5.1 med B+AVR neuf;7.2.4;structure 7.2.4;3510.61;7091.42;3580.8;102.0
+canaux;5.1 amb B+AVR neuf;5.1;structure 5.1;7932.87;7932.87;0.0;0.0
+canaux;5.1 amb B+AVR neuf;7.1;structure 7.1;7932.87;9257.38;1324.51;16.7
+canaux;5.1 amb B+AVR neuf;7.2;structure 7.2;7932.87;10547.64;2614.77;33.0
+canaux;5.1 amb B+AVR neuf;5.1.2;structure 5.1.2;7932.87;8887.23;954.36;12.0
+canaux;5.1 amb B+AVR neuf;5.1.4;structure 5.1.4;7932.87;9789.09;1856.22;23.4
+canaux;5.1 amb B+AVR neuf;7.1.4;structure 7.1.4;7932.87;12764.6;4831.73;60.9
+canaux;5.1 amb B+AVR neuf;7.2.4;structure 7.2.4;7932.87;14054.86;6121.99;77.2
+
+bloc;config;gamme;format_frontales;conception;ligne;DIY_kit;DIY_kit_hors_mesure;commerce_enceintes_5pc;ecart_enceintes_pct;DIY_AVR_neuf;commerce_AVR_neuf;ecart_systeme_neuf_pct;DIY_AVR_occ;commerce_AVR_occ;ecart_systeme_occ_pct;commerce_tout_occasion;ecart_vs_commerce_tout_occ_pct
+commerce;5.1;eco;bib;propre;E1 Polk Monitor XT;1635.61;1316.71;943.95;73.3;2134.61;1442.95;47.9;1842.61;1150.95;60.1;773.37;138.3
+commerce;5.1;eco;bib;propre;E2 Klipsch Reference R;1635.61;1316.71;1276.8;28.1;2134.61;1775.8;20.2;1842.61;1483.8;24.2;973.08;89.4
+commerce;5.1;eco;bib;publiee;E1 Polk Monitor XT;1830.5;1511.6;943.95;93.9;2329.5;1442.95;61.4;2037.5;1150.95;77.0;773.37;163.5
+commerce;5.1;eco;bib;publiee;E2 Klipsch Reference R;1830.5;1511.6;1276.8;43.4;2329.5;1775.8;31.2;2037.5;1483.8;37.3;973.08;109.4
+commerce;5.1;eco;col;propre;E1 Polk Monitor XT;1776.75;1457.85;1164.45;52.6;2275.75;1663.45;36.8;1983.75;1371.45;44.6;905.67;119.0
+commerce;5.1;eco;col;propre;E2 Klipsch Reference R;1776.75;1457.85;1949.85;-8.9;2275.75;2448.85;-7.1;1983.75;2156.85;-8.0;1376.91;44.1
+commerce;5.1;eco;col;publiee;E1 Polk Monitor XT;2108.76;1789.86;1164.45;81.1;2607.76;1663.45;56.8;2315.76;1371.45;68.9;905.67;155.7
+commerce;5.1;eco;col;publiee;E2 Klipsch Reference R;2108.76;1789.86;1949.85;8.2;2607.76;2448.85;6.5;2315.76;2156.85;7.4;1376.91;68.2
+commerce;5.1;med;bib;propre;M1 KEF Q Meta;2861.61;2542.71;2913.75;-1.8;3510.61;3562.75;-1.5;3289.11;3341.25;-1.6;2175.75;51.2
+commerce;5.1;med;bib;propre;M2 Klipsch RP II;2861.61;2542.71;2583.0;10.8;3510.61;3232.0;8.6;3289.11;3010.5;9.3;1977.3;66.3
+commerce;5.1;med;bib;publiee;M1 KEF Q Meta;3323.01;3004.11;2913.75;14.0;3972.01;3562.75;11.5;3750.51;3341.25;12.2;2175.75;72.4
+commerce;5.1;med;bib;publiee;M2 Klipsch RP II;3323.01;3004.11;2583.0;28.6;3972.01;3232.0;22.9;3750.51;3010.5;24.6;1977.3;89.7
+commerce;5.1;med;col;propre;M1 KEF Q Meta;3085.87;2766.97;3858.75;-20.0;3734.87;4507.75;-17.1;3513.37;4286.25;-18.0;2742.75;28.1
+commerce;5.1;med;col;propre;M2 Klipsch RP II;3085.87;2766.97;3423.0;-9.8;3734.87;4072.0;-8.3;3513.37;3850.5;-8.8;2481.3;41.6
+commerce;5.1;med;col;publiee;M1 KEF Q Meta;3303.69;2984.79;3858.75;-14.4;3952.69;4507.75;-12.3;3731.19;4286.25;-12.9;2742.75;36.0
+commerce;5.1;med;col;publiee;M2 Klipsch RP II;3303.69;2984.79;3423.0;-3.5;3952.69;4072.0;-2.9;3731.19;3850.5;-3.1;2481.3;50.4
+commerce;5.1;amb;bib;propre;H2 Focal Aria Evo X;5883.87;5564.97;5016.9;17.3;7932.87;7065.9;12.3;6918.87;6051.9;14.3;4045.14;71.0
+commerce;5.1;amb;bib;propre;H1 KEF R Meta;5883.87;5564.97;8577.45;-31.4;7932.87;10626.45;-25.3;6918.87;9612.45;-28.0;6181.47;11.9
+commerce;5.1;amb;bib;publiee;H2 Focal Aria Evo X;7163.47;6844.57;5016.9;42.8;9212.47;7065.9;30.4;8198.47;6051.9;35.5;4045.14;102.7
+commerce;5.1;amb;bib;publiee;H1 KEF R Meta;7163.47;6844.57;8577.45;-16.5;9212.47;10626.45;-13.3;8198.47;9612.45;-14.7;6181.47;32.6
+commerce;5.1;amb;col;propre;H2 Focal Aria Evo X;7318.93;7000.03;7021.35;4.2;9367.93;9070.35;3.3;8353.93;8056.35;3.7;5247.81;59.2
+commerce;5.1;amb;col;propre;H1 KEF R Meta;7318.93;7000.03;11579.4;-36.8;9367.93;13628.4;-31.3;8353.93;12614.4;-33.8;7982.64;4.7
+commerce;5.1;amb;col;publiee;H2 Focal Aria Evo X;7594.95;7276.05;7021.35;8.2;9643.95;9070.35;6.3;8629.95;8056.35;7.1;5247.81;64.4
+commerce;5.1;amb;col;publiee;H1 KEF R Meta;7594.95;7276.05;11579.4;-34.4;9643.95;13628.4;-29.2;8629.95;12614.4;-31.6;7982.64;8.1
+commerce;7.1;eco;bib;propre;E1 Polk Monitor XT;1827.53;1508.63;1132.95;61.3;2476.53;1781.95;39.0;2187.53;1492.95;46.5;1039.77;110.4
+commerce;7.1;eco;bib;propre;E2 Klipsch Reference R;1827.53;1508.63;1590.75;14.9;2476.53;2239.75;10.6;2187.53;1950.75;12.1;1314.45;66.4
+commerce;7.1;eco;bib;publiee;E1 Polk Monitor XT;2140.41;1821.51;1132.95;88.9;2789.41;1781.95;56.5;2500.41;1492.95;67.5;1039.77;140.5
+commerce;7.1;eco;bib;publiee;E2 Klipsch Reference R;2140.41;1821.51;1590.75;34.6;2789.41;2239.75;24.5;2500.41;1950.75;28.2;1314.45;90.2
+commerce;7.1;eco;col;propre;E1 Polk Monitor XT;1968.66;1649.76;1353.45;45.5;2617.66;2002.45;30.7;2328.66;1713.45;35.9;1172.07;98.7
+commerce;7.1;eco;col;propre;E2 Klipsch Reference R;1968.66;1649.76;2263.8;-13.0;2617.66;2912.8;-10.1;2328.66;2623.8;-11.2;1718.28;35.5
+commerce;7.1;eco;col;publiee;E1 Polk Monitor XT;2418.67;2099.77;1353.45;78.7;3067.67;2002.45;53.2;2778.67;1713.45;62.2;1172.07;137.1
+commerce;7.1;eco;col;publiee;E2 Klipsch Reference R;2418.67;2099.77;2263.8;6.8;3067.67;2912.8;5.3;2778.67;2623.8;5.9;1718.28;61.7
+commerce;7.1;med;bib;propre;M1 KEF Q Meta;3349.01;3030.11;3490.2;-4.0;4339.01;4480.2;-3.2;3776.51;3917.7;-3.6;2521.62;49.8
+commerce;7.1;med;bib;propre;M2 Klipsch RP II;3349.01;3030.11;3307.5;1.3;4339.01;4297.5;1.0;3776.51;3735.0;1.1;2412.0;56.6
+commerce;7.1;med;bib;publiee;M1 KEF Q Meta;4042.72;3723.82;3490.2;15.8;5032.72;4480.2;12.3;4470.22;3917.7;14.1;2521.62;77.3
+commerce;7.1;med;bib;publiee;M2 Klipsch RP II;4042.72;3723.82;3307.5;22.2;5032.72;4297.5;17.1;4470.22;3735.0;19.7;2412.0;85.3
+commerce;7.1;med;col;propre;M1 KEF Q Meta;3573.27;3254.37;4435.2;-19.4;4563.27;5425.2;-15.9;4000.77;4862.7;-17.7;3088.62;29.5
+commerce;7.1;med;col;propre;M2 Klipsch RP II;3573.27;3254.37;4147.5;-13.8;4563.27;5137.5;-11.2;4000.77;4575.0;-12.6;2916.0;37.2
+commerce;7.1;med;col;publiee;M1 KEF Q Meta;4023.4;3704.5;4435.2;-9.3;5013.4;5425.2;-7.6;4450.9;4862.7;-8.5;3088.62;44.1
+commerce;7.1;med;col;publiee;M2 Klipsch RP II;4023.4;3704.5;4147.5;-3.0;5013.4;5137.5;-2.4;4450.9;4575.0;-2.7;2916.0;52.6
+commerce;7.1;amb;bib;propre;H2 Focal Aria Evo X;7208.38;6889.48;6266.4;15.0;9257.38;8315.4;11.3;8243.38;7301.4;12.9;4794.84;71.9
+commerce;7.1;amb;bib;propre;H1 KEF R Meta;7208.38;6889.48;11086.95;-35.0;9257.38;13135.95;-29.5;8243.38;12121.95;-32.0;7687.17;7.2
+commerce;7.1;amb;bib;publiee;H2 Focal Aria Evo X;8944.07;8625.17;6266.4;42.7;10993.07;8315.4;32.2;9979.07;7301.4;36.7;4794.84;108.1
+commerce;7.1;amb;bib;publiee;H1 KEF R Meta;8944.07;8625.17;11086.95;-19.3;10993.07;13135.95;-16.3;9979.07;12121.95;-17.7;7687.17;29.8
+commerce;7.1;amb;col;propre;H2 Focal Aria Evo X;8643.44;8324.54;8270.85;4.5;10692.44;10319.85;3.6;9678.44;9305.85;4.0;5997.51;61.4
+commerce;7.1;amb;col;propre;H1 KEF R Meta;8643.44;8324.54;14088.9;-38.7;10692.44;16137.9;-33.7;9678.44;15123.9;-36.0;9488.34;2.0
+commerce;7.1;amb;col;publiee;H2 Focal Aria Evo X;9375.55;9056.65;8270.85;13.4;11424.55;10319.85;10.7;10410.55;9305.85;11.9;5997.51;73.6
+commerce;7.1;amb;col;publiee;H1 KEF R Meta;9375.55;9056.65;14088.9;-33.5;11424.55;16137.9;-29.2;10410.55;15123.9;-31.2;9488.34;9.7
+commerce;5.1.2;eco;bib;propre;E1 Polk Monitor XT;1875.81;1556.91;1153.95;62.6;2524.81;1802.95;40.0;2235.81;1513.95;47.7;1052.37;112.5
+commerce;5.1.2;eco;bib;propre;E2 Klipsch Reference R;1875.81;1556.91;1686.3;11.2;2524.81;2335.3;8.1;2235.81;2046.3;9.3;1371.78;63.0
+commerce;5.1.2;eco;bib;publiee;E1 Polk Monitor XT;2058.21;1739.31;1153.95;78.4;2707.21;1802.95;50.2;2418.21;1513.95;59.7;1052.37;129.8
+commerce;5.1.2;eco;bib;publiee;E2 Klipsch Reference R;2058.21;1739.31;1686.3;22.1;2707.21;2335.3;15.9;2418.21;2046.3;18.2;1371.78;76.3
+commerce;5.1.2;eco;col;propre;E1 Polk Monitor XT;2016.94;1698.05;1374.45;46.7;2665.94;2023.45;31.8;2376.94;1734.45;37.0;1184.67;100.6
+commerce;5.1.2;eco;col;propre;E2 Klipsch Reference R;2016.94;1698.05;2359.35;-14.5;2665.94;3008.35;-11.4;2376.94;2719.35;-12.6;1775.61;33.9
+commerce;5.1.2;eco;col;publiee;E1 Polk Monitor XT;2336.47;2017.57;1374.45;70.0;2985.47;2023.45;47.5;2696.47;1734.45;55.5;1184.67;127.6
+commerce;5.1.2;eco;col;publiee;E2 Klipsch Reference R;2336.47;2017.57;2359.35;-1.0;2985.47;3008.35;-0.8;2696.47;2719.35;-0.8;1775.61;51.9
+commerce;5.1.2;med;bib;propre;M1 KEF Q Meta;3257.35;2938.45;3646.65;-10.7;4247.35;4636.65;-8.4;3684.85;4074.15;-9.6;2615.49;40.9
+commerce;5.1.2;med;bib;propre;M2 Klipsch RP II;3257.35;2938.45;3307.5;-1.5;4247.35;4297.5;-1.2;3684.85;3735.0;-1.3;2412.0;52.8
+commerce;5.1.2;med;bib;publiee;M1 KEF Q Meta;3796.18;3477.28;3646.65;4.1;4786.18;4636.65;3.2;4223.68;4074.15;3.7;2615.49;61.5
+commerce;5.1.2;med;bib;publiee;M2 Klipsch RP II;3796.18;3477.28;3307.5;14.8;4786.18;4297.5;11.4;4223.68;3735.0;13.1;2412.0;75.1
+commerce;5.1.2;med;col;propre;M1 KEF Q Meta;3481.61;3162.71;4591.65;-24.2;4471.61;5581.65;-19.9;3909.11;5019.15;-22.1;3182.49;22.8
+commerce;5.1.2;med;col;propre;M2 Klipsch RP II;3481.61;3162.71;4147.5;-16.1;4471.61;5137.5;-13.0;3909.11;4575.0;-14.6;2916.0;34.1
+commerce;5.1.2;med;col;publiee;M1 KEF Q Meta;3776.86;3457.96;4591.65;-17.7;4766.86;5581.65;-14.6;4204.36;5019.15;-16.2;3182.49;32.1
+commerce;5.1.2;med;col;publiee;M2 Klipsch RP II;3776.86;3457.96;4147.5;-8.9;4766.86;5137.5;-7.2;4204.36;4575.0;-8.1;2916.0;44.2
+commerce;5.1.2;amb;bib;propre;H2 Focal Aria Evo X;6838.23;6519.33;5476.8;24.9;8887.23;7525.8;18.1;7873.23;6511.8;20.9;4321.08;82.2
+commerce;5.1.2;amb;bib;propre;H1 KEF R Meta;6838.23;6519.33;10351.95;-33.9;8887.23;12400.95;-28.3;7873.23;11386.95;-30.9;7246.17;8.7
+commerce;5.1.2;amb;bib;publiee;H2 Focal Aria Evo X;8454.49;8135.59;5476.8;54.4;10503.49;7525.8;39.6;9489.49;6511.8;45.7;4321.08;119.6
+commerce;5.1.2;amb;bib;publiee;H1 KEF R Meta;8454.49;8135.59;10351.95;-18.3;10503.49;12400.95;-15.3;9489.49;11386.95;-16.7;7246.17;31.0
+commerce;5.1.2;amb;col;propre;H2 Focal Aria Evo X;8273.29;7954.39;7481.25;10.6;10322.29;9530.25;8.3;9308.29;8516.25;9.3;5523.75;68.5
+commerce;5.1.2;amb;col;propre;H1 KEF R Meta;8273.29;7954.39;13353.9;-38.0;10322.29;15402.9;-33.0;9308.29;14388.9;-35.3;9047.34;2.9
+commerce;5.1.2;amb;col;publiee;H2 Focal Aria Evo X;8885.97;8567.07;7481.25;18.8;10934.97;9530.25;14.7;9920.97;8516.25;16.5;5523.75;79.6
+commerce;5.1.2;amb;col;publiee;H1 KEF R Meta;8885.97;8567.07;13353.9;-33.5;10934.97;15402.9;-29.0;9920.97;14388.9;-31.1;9047.34;9.7
+commerce;5.1.4;eco;bib;propre;E1 Polk Monitor XT;2063.51;1744.61;1363.95;51.3;3053.51;2353.95;29.7;2703.51;2003.95;34.9;1458.37;85.4
+commerce;5.1.4;eco;bib;propre;E2 Klipsch Reference R;2063.51;1744.61;2095.8;-1.5;3053.51;3085.8;-1.0;2703.51;2735.8;-1.2;1897.48;42.5
+commerce;5.1.4;eco;bib;publiee;E1 Polk Monitor XT;2285.91;1967.01;1363.95;67.6;3275.91;2353.95;39.2;2925.91;2003.95;46.0;1458.37;100.6
+commerce;5.1.4;eco;bib;publiee;E2 Klipsch Reference R;2285.91;1967.01;2095.8;9.1;3275.91;3085.8;6.2;2925.91;2735.8;6.9;1897.48;54.2
+commerce;5.1.4;eco;col;propre;E1 Polk Monitor XT;2204.64;1885.74;1584.45;39.1;3194.64;2574.45;24.1;2844.64;2224.45;27.9;1590.67;78.8
+commerce;5.1.4;eco;col;propre;E2 Klipsch Reference R;2204.64;1885.74;2768.85;-20.4;3194.64;3758.85;-15.0;2844.64;3408.85;-16.6;2301.31;23.6
+commerce;5.1.4;eco;col;publiee;E1 Polk Monitor XT;2564.17;2245.27;1584.45;61.8;3554.17;2574.45;38.1;3204.17;2224.45;44.0;1590.67;101.4
+commerce;5.1.4;eco;col;publiee;E2 Klipsch Reference R;2564.17;2245.27;2768.85;-7.4;3554.17;3758.85;-5.4;3204.17;3408.85;-6.0;2301.31;39.2
+commerce;5.1.4;med;bib;propre;M1 KEF Q Meta;3600.58;3281.68;4379.55;-17.8;4990.58;5769.55;-13.5;4260.58;5039.55;-15.5;3287.73;29.6
+commerce;5.1.4;med;bib;propre;M2 Klipsch RP II;3600.58;3281.68;4032.0;-10.7;4990.58;5422.0;-8.0;4260.58;4692.0;-9.2;3079.2;38.4
+commerce;5.1.4;med;bib;publiee;M1 KEF Q Meta;4269.36;3950.46;4379.55;-2.5;5659.36;5769.55;-1.9;4929.36;5039.55;-2.2;3287.73;49.9
+commerce;5.1.4;med;bib;publiee;M2 Klipsch RP II;4269.36;3950.46;4032.0;5.9;5659.36;5422.0;4.4;4929.36;4692.0;5.1;3079.2;60.1
+commerce;5.1.4;med;col;propre;M1 KEF Q Meta;3824.84;3505.94;5324.55;-28.2;5214.84;6714.55;-22.3;4484.84;5984.55;-25.1;3854.73;16.3
+commerce;5.1.4;med;col;propre;M2 Klipsch RP II;3824.84;3505.94;4872.0;-21.5;5214.84;6262.0;-16.7;4484.84;5532.0;-18.9;3583.2;25.2
+commerce;5.1.4;med;col;publiee;M1 KEF Q Meta;4250.03;3931.13;5324.55;-20.2;5640.03;6714.55;-16.0;4910.03;5984.55;-18.0;3854.73;27.4
+commerce;5.1.4;med;col;publiee;M2 Klipsch RP II;4250.03;3931.13;4872.0;-12.8;5640.03;6262.0;-9.9;4910.03;5532.0;-11.2;3583.2;37.0
+commerce;5.1.4;amb;bib;propre;H2 Focal Aria Evo X;7740.09;7421.19;5936.7;30.4;9789.09;7985.7;22.6;8775.09;6971.7;25.9;4597.02;90.9
+commerce;5.1.4;amb;bib;propre;H1 KEF R Meta;7740.09;7421.19;12126.45;-36.2;9789.09;14175.45;-30.9;8775.09;13161.45;-33.3;8310.87;5.6
+commerce;5.1.4;amb;bib;publiee;H2 Focal Aria Evo X;9745.52;9426.62;5936.7;64.2;11794.52;7985.7;47.7;10780.52;6971.7;54.6;4597.02;134.5
+commerce;5.1.4;amb;bib;publiee;H1 KEF R Meta;9745.52;9426.62;12126.45;-19.6;11794.52;14175.45;-16.8;10780.52;13161.45;-18.1;8310.87;29.7
+commerce;5.1.4;amb;col;propre;H2 Focal Aria Evo X;9175.15;8856.25;7941.15;15.5;11224.15;9990.15;12.4;10210.15;8976.15;13.7;5799.69;76.0
+commerce;5.1.4;amb;col;propre;H1 KEF R Meta;9175.15;8856.25;15128.4;-39.4;11224.15;17177.4;-34.7;10210.15;16163.4;-36.8;10112.04;1.0
+commerce;5.1.4;amb;col;publiee;H2 Focal Aria Evo X;10177.0;9858.1;7941.15;28.2;12226.0;9990.15;22.4;11212.0;8976.15;24.9;5799.69;93.3
+commerce;5.1.4;amb;col;publiee;H1 KEF R Meta;10177.0;9858.1;15128.4;-32.7;12226.0;17177.4;-28.8;11212.0;16163.4;-30.6;10112.04;10.9
+commerce;7.1.4;eco;bib;propre;E1 Polk Monitor XT;2255.43;1936.53;1552.95;45.2;3903.43;3200.95;21.9;2955.43;2252.95;31.2;1631.77;81.1
+commerce;7.1.4;eco;bib;propre;E2 Klipsch Reference R;2255.43;1936.53;2409.75;-6.4;3903.43;4057.75;-3.8;2955.43;3109.75;-5.0;2145.85;37.7
+commerce;7.1.4;eco;bib;publiee;E1 Polk Monitor XT;2595.81;2276.91;1552.95;67.2;4243.81;3200.95;32.6;3295.81;2252.95;46.3;1631.77;102.0
+commerce;7.1.4;eco;bib;publiee;E2 Klipsch Reference R;2595.81;2276.91;2409.75;7.7;4243.81;4057.75;4.6;3295.81;3109.75;6.0;2145.85;53.6
+commerce;7.1.4;eco;col;propre;E1 Polk Monitor XT;2396.56;2077.66;1773.45;35.1;4044.56;3421.45;18.2;3096.56;2473.45;25.2;1764.07;75.5
+commerce;7.1.4;eco;col;propre;E2 Klipsch Reference R;2396.56;2077.66;3082.8;-22.3;4044.56;4730.8;-14.5;3096.56;3782.8;-18.1;2549.68;21.4
+commerce;7.1.4;eco;col;publiee;E1 Polk Monitor XT;2874.07;2555.17;1773.45;62.1;4522.07;3421.45;32.2;3574.07;2473.45;44.5;1764.07;102.6
+commerce;7.1.4;eco;col;publiee;E2 Klipsch Reference R;2874.07;2555.17;3082.8;-6.8;4522.07;4730.8;-4.4;3574.07;3782.8;-5.5;2549.68;40.2
+commerce;7.1.4;med;bib;propre;M1 KEF Q Meta;4087.98;3769.08;4956.0;-17.5;6285.98;7154.0;-12.1;4896.98;5765.0;-15.1;3782.6;29.5
+commerce;7.1.4;med;bib;propre;M2 Klipsch RP II;4087.98;3769.08;4756.5;-14.1;6285.98;6954.5;-9.6;4896.98;5565.5;-12.0;3662.9;33.7
+commerce;7.1.4;med;bib;publiee;M1 KEF Q Meta;4989.07;4670.17;4956.0;0.7;7187.07;7154.0;0.5;5798.07;5765.0;0.6;3782.6;53.3
+commerce;7.1.4;med;bib;publiee;M2 Klipsch RP II;4989.07;4670.17;4756.5;4.9;7187.07;6954.5;3.3;5798.07;5565.5;4.2;3662.9;58.3
+commerce;7.1.4;med;col;propre;M1 KEF Q Meta;4312.24;3993.34;5901.0;-26.9;6510.24;8099.0;-19.6;5121.24;6710.0;-23.7;4349.6;17.7
+commerce;7.1.4;med;col;propre;M2 Klipsch RP II;4312.24;3993.34;5596.5;-22.9;6510.24;7794.5;-16.5;5121.24;6405.5;-20.0;4166.9;22.9
+commerce;7.1.4;med;col;publiee;M1 KEF Q Meta;4969.74;4650.84;5901.0;-15.8;7167.74;8099.0;-11.5;5778.74;6710.0;-13.9;4349.6;32.9
+commerce;7.1.4;med;col;publiee;M2 Klipsch RP II;4969.74;4650.84;5596.5;-11.2;7167.74;7794.5;-8.0;5778.74;6405.5;-9.8;4166.9;38.7
+commerce;7.1.4;amb;bib;propre;H2 Focal Aria Evo X;9064.6;8745.7;7186.2;26.1;12764.6;10886.2;17.3;10774.6;8896.2;21.1;6021.72;78.9
+commerce;7.1.4;amb;bib;propre;H1 KEF R Meta;9064.6;8745.7;14635.95;-38.1;12764.6;18335.95;-30.4;10774.6;16345.95;-34.1;10491.57;2.7
+commerce;7.1.4;amb;bib;publiee;H2 Focal Aria Evo X;11526.11;11207.21;7186.2;60.4;15226.11;10886.2;39.9;13236.11;8896.2;48.8;6021.72;119.8
+commerce;7.1.4;amb;bib;publiee;H1 KEF R Meta;11526.11;11207.21;14635.95;-21.2;15226.11;18335.95;-17.0;13236.11;16345.95;-19.0;10491.57;26.2
+commerce;7.1.4;amb;col;propre;H2 Focal Aria Evo X;10499.66;10180.76;9190.65;14.2;14199.66;12890.65;10.2;12209.66;10900.65;12.0;7224.39;69.0
+commerce;7.1.4;amb;col;propre;H1 KEF R Meta;10499.66;10180.76;17637.9;-40.5;14199.66;21337.9;-33.5;12209.66;19347.9;-36.9;12292.74;-0.7
+commerce;7.1.4;amb;col;publiee;H2 Focal Aria Evo X;11957.59;11638.69;9190.65;30.1;15657.59;12890.65;21.5;13667.59;10900.65;25.4;7224.39;89.2
+commerce;7.1.4;amb;col;publiee;H1 KEF R Meta;11957.59;11638.69;17637.9;-32.2;15657.59;21337.9;-26.6;13667.59;19347.9;-29.4;12292.74;11.2
+commerce;7.2.4;eco;bib;propre;E1 Polk Monitor XT;2678.71;2359.81;1899.45;41.0;4326.71;3547.45;22.0;3378.71;2599.45;30.0;1839.67;83.7
+commerce;7.2.4;eco;bib;propre;E2 Klipsch Reference R;2678.71;2359.81;2723.7;-1.7;4326.71;4371.7;-1.0;3378.71;3423.7;-1.3;2334.22;44.7
+commerce;7.2.4;eco;bib;publiee;E1 Polk Monitor XT;3019.09;2700.19;1899.45;58.9;4667.09;3547.45;31.6;3719.09;2599.45;43.1;1839.67;102.2
+commerce;7.2.4;eco;bib;publiee;E2 Klipsch Reference R;3019.09;2700.19;2723.7;10.8;4667.09;4371.7;6.8;3719.09;3423.7;8.6;2334.22;59.3
+commerce;7.2.4;eco;col;propre;E1 Polk Monitor XT;2819.84;2500.94;2119.95;33.0;4467.84;3767.95;18.6;3519.84;2819.95;24.8;1971.97;78.5
+commerce;7.2.4;eco;col;propre;E2 Klipsch Reference R;2819.84;2500.94;3396.75;-17.0;4467.84;5044.75;-11.4;3519.84;4096.75;-14.1;2738.05;28.6
+commerce;7.2.4;eco;col;publiee;E1 Polk Monitor XT;3297.35;2978.45;2119.95;55.5;4945.35;3767.95;31.2;3997.35;2819.95;41.8;1971.97;102.7
+commerce;7.2.4;eco;col;publiee;E2 Klipsch Reference R;3297.35;2978.45;3396.75;-2.9;4945.35;5044.75;-2.0;3997.35;4096.75;-2.4;2738.05;46.0
+commerce;7.2.4;med;bib;propre;M1 KEF Q Meta;4893.42;4574.52;5742.45;-14.8;7091.42;7940.45;-10.7;5702.42;6551.45;-13.0;4254.47;34.0
+commerce;7.2.4;med;bib;propre;M2 Klipsch RP II;4893.42;4574.52;5376.0;-9.0;7091.42;7574.0;-6.4;5702.42;6185.0;-7.8;4034.6;41.3
+commerce;7.2.4;med;bib;publiee;M1 KEF Q Meta;5794.5;5475.6;5742.45;0.9;7992.5;7940.45;0.7;6603.5;6551.45;0.8;4254.47;55.2
+commerce;7.2.4;med;bib;publiee;M2 Klipsch RP II;5794.5;5475.6;5376.0;7.8;7992.5;7574.0;5.5;6603.5;6185.0;6.8;4034.6;63.7
+commerce;7.2.4;med;col;propre;M1 KEF Q Meta;5117.67;4798.77;6687.45;-23.5;7315.67;8885.45;-17.7;5926.67;7496.45;-20.9;4821.47;22.9
+commerce;7.2.4;med;col;propre;M2 Klipsch RP II;5117.67;4798.77;6216.0;-17.7;7315.67;8414.0;-13.1;5926.67;7025.0;-15.6;4538.6;30.6
+commerce;7.2.4;med;col;publiee;M1 KEF Q Meta;5775.18;5456.28;6687.45;-13.6;7973.18;8885.45;-10.3;6584.18;7496.45;-12.2;4821.47;36.6
+commerce;7.2.4;med;col;publiee;M2 Klipsch RP II;5775.18;5456.28;6216.0;-7.1;7973.18;8414.0;-5.2;6584.18;7025.0;-6.3;4538.6;45.1
+commerce;7.2.4;amb;bib;propre;H2 Focal Aria Evo X;10354.86;10035.96;8235.15;25.7;14054.86;11935.15;17.8;12064.86;9945.15;21.3;6651.09;81.4
+commerce;7.2.4;amb;bib;propre;H1 KEF R Meta;10354.86;10035.96;16209.9;-36.1;14054.86;19909.9;-29.4;12064.86;17919.9;-32.7;11435.94;5.5
+commerce;7.2.4;amb;bib;publiee;H2 Focal Aria Evo X;12816.37;12497.47;8235.15;55.6;16516.37;11935.15;38.4;14526.37;9945.15;46.1;6651.09;118.4
+commerce;7.2.4;amb;bib;publiee;H1 KEF R Meta;12816.37;12497.47;16209.9;-20.9;16516.37;19909.9;-17.0;14526.37;17919.9;-18.9;11435.94;27.0
+commerce;7.2.4;amb;col;propre;H2 Focal Aria Evo X;11789.92;11471.02;10239.6;15.1;15489.92;13939.6;11.1;13499.92;11949.6;13.0;7853.76;71.9
+commerce;7.2.4;amb;col;propre;H1 KEF R Meta;11789.92;11471.02;19211.85;-38.6;15489.92;22911.85;-32.4;13499.92;20921.85;-35.5;13237.11;2.0
+commerce;7.2.4;amb;col;publiee;H2 Focal Aria Evo X;13247.85;12928.95;10239.6;29.4;16947.85;13939.6;21.6;14957.85;11949.6;25.2;7853.76;90.5
+commerce;7.2.4;amb;col;publiee;H1 KEF R Meta;13247.85;12928.95;19211.85;-31.0;16947.85;22911.85;-26.0;14957.85;20921.85;-28.5;13237.11;13.0
+commerce;7.2;eco;bib;propre;E1 Polk Monitor XT;2250.81;1931.91;1479.45;52.1;2899.81;2128.45;36.2;2610.81;1839.45;41.9;1247.67;109.3
+commerce;7.2;eco;bib;propre;E2 Klipsch Reference R;2250.81;1931.91;1904.7;18.2;2899.81;2553.7;13.6;2610.81;2264.7;15.3;1502.82;73.7
+commerce;7.2;eco;bib;publiee;E1 Polk Monitor XT;2563.68;2244.78;1479.45;73.3;3212.68;2128.45;50.9;2923.68;1839.45;58.9;1247.67;134.3
+commerce;7.2;eco;bib;publiee;E2 Klipsch Reference R;2563.68;2244.78;1904.7;34.6;3212.68;2553.7;25.8;2923.68;2264.7;29.1;1502.82;94.5
+commerce;7.2;eco;col;propre;E1 Polk Monitor XT;2391.94;2073.04;1699.95;40.7;3040.94;2348.95;29.5;2751.94;2059.95;33.6;1379.97;99.4
+commerce;7.2;eco;col;propre;E2 Klipsch Reference R;2391.94;2073.04;2577.75;-7.2;3040.94;3226.75;-5.8;2751.94;2937.75;-6.3;1906.65;44.3
+commerce;7.2;eco;col;publiee;E1 Polk Monitor XT;2841.94;2523.04;1699.95;67.2;3490.94;2348.95;48.6;3201.94;2059.95;55.4;1379.97;132.0
+commerce;7.2;eco;col;publiee;E2 Klipsch Reference R;2841.94;2523.04;2577.75;10.2;3490.94;3226.75;8.2;3201.94;2937.75;9.0;1906.65;67.9
+commerce;7.2;med;bib;propre;M1 KEF Q Meta;4154.45;3835.55;4276.65;-2.9;5144.45;5266.65;-2.3;4581.95;4704.15;-2.6;2993.49;53.1
+commerce;7.2;med;bib;propre;M2 Klipsch RP II;4154.45;3835.55;3927.0;5.8;5144.45;4917.0;4.6;4581.95;4354.5;5.2;2783.7;64.6
+commerce;7.2;med;bib;publiee;M1 KEF Q Meta;4848.16;4529.26;4276.65;13.4;5838.16;5266.65;10.9;5275.66;4704.15;12.1;2993.49;76.2
+commerce;7.2;med;bib;publiee;M2 Klipsch RP II;4848.16;4529.26;3927.0;23.5;5838.16;4917.0;18.7;5275.66;4354.5;21.2;2783.7;89.5
+commerce;7.2;med;col;propre;M1 KEF Q Meta;4378.71;4059.81;5221.65;-16.1;5368.71;6211.65;-13.6;4806.21;5649.15;-14.9;3560.49;35.0
+commerce;7.2;med;col;propre;M2 Klipsch RP II;4378.71;4059.81;4767.0;-8.1;5368.71;5757.0;-6.7;4806.21;5194.5;-7.5;3287.7;46.2
+commerce;7.2;med;col;publiee;M1 KEF Q Meta;4828.83;4509.93;5221.65;-7.5;5818.83;6211.65;-6.3;5256.33;5649.15;-7.0;3560.49;47.6
+commerce;7.2;med;col;publiee;M2 Klipsch RP II;4828.83;4509.93;4767.0;1.3;5818.83;5757.0;1.1;5256.33;5194.5;1.2;3287.7;59.9
+commerce;7.2;amb;bib;propre;H2 Focal Aria Evo X;8498.64;8179.74;7315.35;16.2;10547.64;9364.35;12.6;9533.64;8350.35;14.2;5424.21;75.8
+commerce;7.2;amb;bib;propre;H1 KEF R Meta;8498.64;8179.74;12660.9;-32.9;10547.64;14709.9;-28.3;9533.64;13695.9;-30.4;8631.54;10.5
+commerce;7.2;amb;bib;publiee;H2 Focal Aria Evo X;10234.33;9915.43;7315.35;39.9;12283.33;9364.35;31.2;11269.33;8350.35;35.0;5424.21;107.8
+commerce;7.2;amb;bib;publiee;H1 KEF R Meta;10234.33;9915.43;12660.9;-19.2;12283.33;14709.9;-16.5;11269.33;13695.9;-17.7;8631.54;30.6
+commerce;7.2;amb;col;propre;H2 Focal Aria Evo X;9933.7;9614.8;9319.8;6.6;11982.7;11368.8;5.4;10968.7;10354.8;5.9;6626.88;65.5
+commerce;7.2;amb;col;propre;H1 KEF R Meta;9933.7;9614.8;15662.85;-36.6;11982.7;17711.85;-32.3;10968.7;16697.85;-34.3;10432.71;5.1
+commerce;7.2;amb;col;publiee;H2 Focal Aria Evo X;10665.81;10346.91;9319.8;14.4;12714.81;11368.8;11.8;11700.81;10354.8;13.0;6626.88;76.6
+commerce;7.2;amb;col;publiee;H1 KEF R Meta;10665.81;10346.91;15662.85;-31.9;12714.81;17711.85;-28.2;11700.81;16697.85;-29.9;10432.71;12.2
+
+bloc;config;format_frontales;conception;ligne;DIY_optimise;DIY_median_neuf;gain_vs_median_neuf_pct;commerce_meme_AVR_occ;ecart_regles_egales_pct;commerce_AVR_neuf;ecart_asymetrique_v1_pct
+optimise;5.1;bib;propre;M1;2945.48;3510.61;-16.1;3341.25;-11.8;3562.75;-17.3
+optimise;5.1;bib;propre;M2;2945.48;3510.61;-16.1;3010.5;-2.2;3232.0;-8.9
+optimise;5.1;bib;publiee;M1;3266.16;3972.01;-17.8;3341.25;-2.2;3562.75;-8.3
+optimise;5.1;bib;publiee;M2;3266.16;3972.01;-17.8;3010.5;8.5;3232.0;1.1
+optimise;5.1;col;propre;M1;3159.06;3734.87;-15.4;4286.25;-26.3;4507.75;-29.9
+optimise;5.1;col;propre;M2;3159.06;3734.87;-15.4;3850.5;-18.0;4072.0;-22.4
+optimise;5.1;col;publiee;M1;3235.88;3952.69;-18.1;4286.25;-24.5;4507.75;-28.2
+optimise;5.1;col;publiee;M2;3235.88;3952.69;-18.1;3850.5;-16.0;4072.0;-20.5
+optimise;5.1.2;bib;propre;M1;3286.59;4247.35;-22.6;4074.15;-19.3;4636.65;-29.1
+optimise;5.1.2;bib;propre;M2;3286.59;4247.35;-22.6;3735.0;-12.0;4297.5;-23.5
+optimise;5.1.2;bib;publiee;M1;3594.76;4786.18;-24.9;4074.15;-11.8;4636.65;-22.5
+optimise;5.1.2;bib;publiee;M2;3594.76;4786.18;-24.9;3735.0;-3.8;4297.5;-16.4
+optimise;5.1.2;col;propre;M1;3500.17;4471.61;-21.7;5019.15;-30.3;5581.65;-37.3
+optimise;5.1.2;col;propre;M2;3500.17;4471.61;-21.7;4575.0;-23.5;5137.5;-31.9
+optimise;5.1.2;col;publiee;M1;3564.49;4766.86;-25.2;5019.15;-29.0;5581.65;-36.1
+optimise;5.1.2;col;publiee;M2;3564.49;4766.86;-25.2;4575.0;-22.1;5137.5;-30.6
+optimise;7.2.4;bib;propre;M1;4930.51;7091.42;-30.5;6551.45;-24.7;7940.45;-37.9
+optimise;7.2.4;bib;propre;M2;4930.51;7091.42;-30.5;6185.0;-20.3;7574.0;-34.9
+optimise;7.2.4;bib;publiee;M1;5370.42;7992.5;-32.8;6551.45;-18.0;7940.45;-32.4
+optimise;7.2.4;bib;publiee;M2;5370.42;7992.5;-32.8;6185.0;-13.2;7574.0;-29.1
+optimise;7.2.4;col;propre;M1;5144.1;7315.67;-29.7;7496.45;-31.4;8885.45;-42.1
+optimise;7.2.4;col;propre;M2;5144.1;7315.67;-29.7;7025.0;-26.8;8414.0;-38.9
+optimise;7.2.4;col;publiee;M1;5340.15;7973.18;-33.0;7496.45;-28.8;8885.45;-39.9
+optimise;7.2.4;col;publiee;M2;5340.15;7973.18;-33.0;7025.0;-24.0;8414.0;-36.5
+
+bloc;gamme;strategie;etape;enceintes_etape;AVR_achete;revente_AVR;cumul_net;detail
+evolution;eco;au_plus_juste;5.1;1635.61;499.0;0.0;2134.61;achat Denon AVC-S670H
+evolution;eco;au_plus_juste;5.1.2;260.2;649.0;324.35;2719.46;"revente Denon AVC-S670H ; achat Denon AVR-X1800H"
+evolution;eco;au_plus_juste;7.2.4;822.89;1648.0;421.85;4768.51;"revente Denon AVR-X1800H ; achat Denon AVC-X3900H + ampli stereo"
+evolution;eco;7_canaux_puis_11;5.1;1635.61;649.0;0.0;2284.61;achat Denon AVR-X1800H
+evolution;eco;7_canaux_puis_11;5.1.2;260.2;0.0;0.0;2544.81;
+evolution;eco;7_canaux_puis_11;7.2.4;822.89;1648.0;421.85;4593.86;"revente Denon AVR-X1800H ; achat Denon AVC-X3900H + ampli stereo"
+evolution;eco;11_canaux_d_emblee;5.1;1635.61;1499.0;0.0;3134.61;achat Denon AVC-X3900H
+evolution;eco;11_canaux_d_emblee;5.1.2;260.2;0.0;0.0;3394.81;
+evolution;eco;11_canaux_d_emblee;7.2.4;822.89;149.0;0.0;4366.71;achat + ampli stereo 2 canaux
+evolution;eco;11_canaux_occasion_d_emblee;5.1;1635.61;640.0;0.0;2275.61;achat AVC-X3700H occ.
+evolution;eco;11_canaux_occasion_d_emblee;5.1.2;260.2;0.0;0.0;2535.81;
+evolution;eco;11_canaux_occasion_d_emblee;7.2.4;822.89;60.0;0.0;3418.71;achat + ampli stereo occ.
+evolution;med;au_plus_juste;5.1;2861.61;649.0;0.0;3510.61;achat Denon AVR-X1800H
+evolution;med;au_plus_juste;5.1.2;420.73;0.0;0.0;3931.35;
+evolution;med;au_plus_juste;7.2.4;1661.07;2198.0;421.85;7368.57;"revente Denon AVR-X1800H ; achat Denon AVC-X4800H + ampli stereo"
+evolution;med;7_canaux_puis_11;5.1;2861.61;990.0;0.0;3851.61;achat Denon AVR-X2900H
+evolution;med;7_canaux_puis_11;5.1.2;420.73;0.0;0.0;4272.35;
+evolution;med;7_canaux_puis_11;7.2.4;1661.07;2198.0;643.5;7487.92;"revente Denon AVR-X2900H ; achat Denon AVC-X4800H + ampli stereo"
+evolution;med;11_canaux_d_emblee;5.1;2861.61;2049.0;0.0;4910.61;achat Denon AVC-X4800H
+evolution;med;11_canaux_d_emblee;5.1.2;420.73;0.0;0.0;5331.35;
+evolution;med;11_canaux_d_emblee;7.2.4;1661.07;149.0;0.0;7141.42;achat + ampli stereo 2 canaux
+evolution;med;11_canaux_occasion_d_emblee;5.1;2861.61;660.0;0.0;3521.61;achat AVR-X4500H occ.
+evolution;med;11_canaux_occasion_d_emblee;5.1.2;420.73;0.0;0.0;3942.35;
+evolution;med;11_canaux_occasion_d_emblee;7.2.4;1661.07;149.0;0.0;5752.42;achat + ampli stereo neuf
+evolution;amb;au_plus_juste;5.1;5883.87;2049.0;0.0;7932.87;achat Denon AVC-X4800H
+evolution;amb;au_plus_juste;5.1.2;994.36;0.0;0.0;8927.23;
+evolution;amb;au_plus_juste;7.2.4;3556.63;3700.0;1331.85;14852.01;"revente Denon AVC-X4800H ; achat Denon AVC-X6800H"
+evolution;amb;7_canaux_puis_11;5.1;5883.87;2049.0;0.0;7932.87;achat Denon AVC-X4800H
+evolution;amb;7_canaux_puis_11;5.1.2;994.36;0.0;0.0;8927.23;
+evolution;amb;7_canaux_puis_11;7.2.4;3556.63;149.0;0.0;12632.86;achat + ampli stereo 2 canaux (X4800H traite 11.4)
+evolution;amb;11_canaux_d_emblee;5.1;5883.87;3700.0;0.0;9583.87;achat Denon AVC-X6800H
+evolution;amb;11_canaux_d_emblee;5.1.2;994.36;0.0;0.0;10578.23;
+evolution;amb;11_canaux_d_emblee;7.2.4;3556.63;0.0;0.0;14134.86;
+evolution;amb;11_canaux_occasion_d_emblee;5.1;5883.87;1710.0;0.0;7593.87;achat AVC-X6700H occ.
+evolution;amb;11_canaux_occasion_d_emblee;5.1.2;994.36;0.0;0.0;8588.23;
+evolution;amb;11_canaux_occasion_d_emblee;7.2.4;3556.63;0.0;0.0;12144.86;
+
