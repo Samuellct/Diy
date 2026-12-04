@@ -137,7 +137,7 @@ Le facteur limitant est la **hauteur libre sous l'écran**.
 
 ### 2.4 Conception propre ou publiée (D7), gammes mixtes (D8)
 
-- **La conception publiée** (Troels Gravesen, kits Lautsprechershop, Jantzen) apporte un filtre déjà mesuré et validé. Elle majore le kit de **+10 à +27 %** selon la configuration, car les kits incluent des composants de filtre souvent haut de gamme [S1v2 §3.4 ; CSV].
+- **La conception publiée** (Troels Gravesen, kits Lautsprechershop, Jantzen) apporte un filtre déjà mesuré et validé. Elle majore le kit de **+10 à +27 %** en bibliothèques et de **+4 à +23 %** en colonnes selon la configuration, car les kits incluent des composants de filtre souvent haut de gamme [S1v2 §3.4 ; CSV].
 - **La conception propre** est moins chère. Mais elle demande d'apprendre la mesure et VituixCAD, et elle n'est validée que par vos propres mesures. En kit seul, elle coûte 195 / 461 / 1 279 € de moins en 5.1 et 340 / 901 / 2 461 € de moins en 7.2.4 (éco / médian / ambitieux) [S1v2 §3.4].
 - **La stratégie mixte de gammes (D8)** : L/C/R en médian, surround et hauteurs en éco, soit −257 € (5.1.2) à −514 € (7.2.4) face au tout médian [S1v2 §5.2, levier 14]. L'homogénéité de timbre reste à vérifier par la mesure [S1v2 §7].
 
@@ -147,7 +147,7 @@ Exemple, en 5.1 médian (kit seul) : bibliothèque propre 2 862 €, bibliothèq
 
 Avec la gestion des graves (coupure à 80 Hz, ou 100-120 Hz pour les satellites éco et médian, §1.4), une bibliothèque de 15-20 L rend le même service qu'une colonne. La colonne n'apporte de la dynamique qu'au niveau de référence, ou en écoute stéréo sans caisson.
 
-Dans le commerce, une colonne coûte 2,1 à 2,8 fois la bibliothèque de la même gamme ; en DIY, 1,0 à 1,5 fois selon S1 v2 (1,0 à 1,9 selon C1) [S1v2 §6.2 ; C1 §6.1]. Passer aux colonnes ajoute +5 à +9 % au kit en éco et en médian, +14 à +24 % en ambitieux [S1v2 §3.4 ; CSV].
+Dans le commerce, une colonne coûte 2,1 à 2,8 fois la bibliothèque de la même gamme ; en DIY, 1,0 à 1,5 fois selon S1 v2 (1,0 à 1,9 selon C1) [S1v2 §6.2 ; C1 §6.1]. En conception propre, passer aux colonnes ajoute +5 à +9 % au kit en éco et en médian, +14 à +24 % en ambitieux ; en conception publiée, +9 à +15 % en éco et environ 0 % en médian [S1v2 §3.4 ; CSV].
 
 C'est pour cette raison que **l'avantage DIY est le plus net en colonnes**.
 
@@ -560,7 +560,7 @@ Deux références : **5.1.2 médian B + AVR neuf (4 247 €)** et **7.2.4 média
 
 **Lecture**
 
-- **Le niveau de référence.** Son poids relatif baisse en 7.2.4 parce que l'AVR 11 canaux a déjà des pré-sorties et que les deux caissons sont déjà comptés [S1v2 §5.4]. En 5.1 B + AVR neuf, il ajoute +120 % en éco, +74 % en médian et +26 % en ambitieux [S1v2 §5.2]. C4 estimait +1 400 à +2 800 € en médian [C4 §5.3] : le +988 € du 7.2.4 est un résultat de modèle, à prendre avec prudence.
+- **Le niveau de référence.** Son poids relatif baisse en 7.2.4 parce que l'AVR 11 canaux a déjà des pré-sorties et que les deux caissons sont déjà comptés [S1v2 §5.4]. En 5.1 B + AVR neuf, il ajoute +120 % en éco, +74 % en médian et +26 % en ambitieux [S1v2 §5.2]. Pour le 7.2.4 B, l'estimation comparable de C4 est d'environ +1 930 € [C4 §5.3] ; l'écart avec les +988 € du modèle vient d'hypothèses différentes sur l'amplification, les caissons de base et les hauteurs [S1v2 §5.4]. Le chiffre est à prendre avec prudence.
 - **Les leviers de détail sont mineurs** (moins de 4 %) : finition peinture ou vinyle, mode de pose des hauteurs, sourcing hors UE ; le placage fait exception (+8 %).
 - **Le levier « contreplaqué »** porte sur du bouleau multiplis de négoce (≈ 60 €/m², ≈ 75 €/m² effectif avec les chutes : **estimation** ; 71-73 €/m² relevés en grande surface [C3 §4.2]). La base ambitieuse utilise un contreplaqué de feuillus, moins cher (43,6 €/m²) [S1v2 §1.4].
 

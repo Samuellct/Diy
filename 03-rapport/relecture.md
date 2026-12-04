@@ -127,17 +127,14 @@ Les cinq constats appliqués en partie sont T6, T19, T21, R25 et R29. Pour chacu
 
 ## 4. Points restant ouverts
 
-1. **S1v2 lui-même porte plusieurs chiffres que ses CSV contredisent.** Le rapport suit désormais le CSV ; S1v2 reste à corriger :
-   - parts de l'AVR et des caissons (§3.5) ;
-   - majoration publiée de +11 à +24 % (§3.4) ;
-   - fourchettes DIY/commerce du Résumé n° 6 et du §6.2 (sous-ensemble de configurations).
+1. ~~S1v2 contredit ses CSV~~ : **résolu** après la relecture. Les parts AVR/caissons (§3.5), la majoration publiée (§3.4) et les fourchettes DIY/commerce (Résumé n° 6, §6.2) ont été recalculées sur les CSV et corrigées. Le rapport final a été ajusté aux §2.4 et §2.5.
 2. **Hypothèses non vérifiées**, à lever avant achat (§9.1 du rapport) :
    - pré-sorties du X3400H ;
    - 7.1 WDM de l'UCM-D2A et de l'UMC1820 avec Equalizer APO ;
    - GAB8 + Equalizer APO, et présence du ventilateur du GAB8 ;
    - Dirac et livraison effective du Flex HT+.
 3. **Variante sans 230 V** : chiffrée en 5.1 seulement. Au-delà, la valeur est extrapolée (estimation).
-4. **Niveau de référence en 7.2.4** : le +988 € du modèle tombe sous l'estimation de C4 (+1 400 à +2 800 € en médian). Cet écart de méthode n'est pas tranché. Le relecteur technique signale aussi une asymétrie : la base 11 canaux éco utilise l'X3900H avec ampli stéréo.
+4. **Niveau de référence en 7.2.4** : **expliqué**. La fourchette de C4 mélangeait trois cas ; pour le 7.2.4 B, la valeur comparable est d'environ +1 930 €. L'écart de ≈ 940 € avec le modèle (+988 €) se décompose dans la note de S1v2 §5.4 : amplification, caissons de base, hauteurs. Le modèle reste inchangé ; l'asymétrie de la base 11 canaux éco (X3900H + ampli stéréo) reste signalée.
 5. **Statut commercial du Flex HT d'origine (799 €)** : non vérifié, donc non affirmé.
 6. **Filtre « height cue » des up-firing** (relecteur technique) : on ne sait pas s'il est appliqué dans l'enceinte ou dans l'AVR. Point non tranché, sans effet sur les coûts.
 7. **Longueur** : ≈ 10 260 mots. On pourrait encore gagner 5 à 10 % en fusionnant le §3.8 avec les verdicts du §3, au prix de la synthèse par bloc.

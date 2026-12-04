@@ -293,14 +293,14 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--rule)}
 <p><strong>Un point de sécurité électrique.</strong> Deux HP de 4 Ω en parallèle font tomber l'impédance vers <strong>2 Ω</strong>, sous le minimum de 4 Ω des AVR relevés [C4 §2.2]. La centrale médiane du modèle est <strong>limite à ≈ 3,15 Ω</strong> [S1v2 §1.3] ; la colonne et la centrale ambitieuses descendent à 3,2 et 3,4 Ω. Sur Denon, il faut alors activer le réglage « 4 ohms », qui réduit la puissance disponible (sans chiffre publié) [C4 §2.2 ; C2 §5.1].</p>
 <h3 id="24-conception-propre-ou-publiee-d7-gammes-mixtes-d8">2.4 Conception propre ou publiée (D7), gammes mixtes (D8)</h3>
 <ul>
-<li><strong>La conception publiée</strong> (Troels Gravesen, kits Lautsprechershop, Jantzen) apporte un filtre déjà mesuré et validé. Elle majore le kit de <strong>+10 à +27 %</strong> selon la configuration, car les kits incluent des composants de filtre souvent haut de gamme [S1v2 §3.4 ; CSV].</li>
+<li><strong>La conception publiée</strong> (Troels Gravesen, kits Lautsprechershop, Jantzen) apporte un filtre déjà mesuré et validé. Elle majore le kit de <strong>+10 à +27 %</strong> en bibliothèques et de <strong>+4 à +23 %</strong> en colonnes selon la configuration, car les kits incluent des composants de filtre souvent haut de gamme [S1v2 §3.4 ; CSV].</li>
 <li><strong>La conception propre</strong> est moins chère. Mais elle demande d'apprendre la mesure et VituixCAD, et elle n'est validée que par vos propres mesures. En kit seul, elle coûte 195 / 461 / 1 279 € de moins en 5.1 et 340 / 901 / 2 461 € de moins en 7.2.4 (éco / médian / ambitieux) [S1v2 §3.4].</li>
 <li><strong>La stratégie mixte de gammes (D8)</strong> : L/C/R en médian, surround et hauteurs en éco, soit −257 € (5.1.2) à −514 € (7.2.4) face au tout médian [S1v2 §5.2, levier 14]. L'homogénéité de timbre reste à vérifier par la mesure [S1v2 §7].</li>
 </ul>
 <p>Exemple, en 5.1 médian (kit seul) : bibliothèque propre 2 862 €, bibliothèque publiée 3 323 €, colonne propre 3 086 €, colonne publiée 3 304 € [S1v2 §3.4].</p>
 <h3 id="25-colonnes-ou-bibliotheques-d6">2.5 Colonnes ou bibliothèques (D6)</h3>
 <p>Avec la gestion des graves (coupure à 80 Hz, ou 100-120 Hz pour les satellites éco et médian, §1.4), une bibliothèque de 15-20 L rend le même service qu'une colonne. La colonne n'apporte de la dynamique qu'au niveau de référence, ou en écoute stéréo sans caisson.</p>
-<p>Dans le commerce, une colonne coûte 2,1 à 2,8 fois la bibliothèque de la même gamme ; en DIY, 1,0 à 1,5 fois selon S1 v2 (1,0 à 1,9 selon C1) [S1v2 §6.2 ; C1 §6.1]. Passer aux colonnes ajoute +5 à +9 % au kit en éco et en médian, +14 à +24 % en ambitieux [S1v2 §3.4 ; CSV].</p>
+<p>Dans le commerce, une colonne coûte 2,1 à 2,8 fois la bibliothèque de la même gamme ; en DIY, 1,0 à 1,5 fois selon S1 v2 (1,0 à 1,9 selon C1) [S1v2 §6.2 ; C1 §6.1]. En conception propre, passer aux colonnes ajoute +5 à +9 % au kit en éco et en médian, +14 à +24 % en ambitieux ; en conception publiée, +9 à +15 % en éco et environ 0 % en médian [S1v2 §3.4 ; CSV].</p>
 <p>C'est pour cette raison que <strong>l'avantage DIY est le plus net en colonnes</strong>.</p>
 <h3 id="26-outils-et-mesure-d12">2.6 Outils et mesure (D12)</h3>
 <p>Le kit de mesure complet coûte 318,90 € [S1v2 §1.1] :</p>
@@ -1229,7 +1229,7 @@ footer{color:var(--mute);font-size:13px;border-top:1px solid var(--rule)}
 </table></div>
 <p><strong>Lecture</strong></p>
 <ul>
-<li><strong>Le niveau de référence.</strong> Son poids relatif baisse en 7.2.4 parce que l'AVR 11 canaux a déjà des pré-sorties et que les deux caissons sont déjà comptés [S1v2 §5.4]. En 5.1 B + AVR neuf, il ajoute +120 % en éco, +74 % en médian et +26 % en ambitieux [S1v2 §5.2]. C4 estimait +1 400 à +2 800 € en médian [C4 §5.3] : le +988 € du 7.2.4 est un résultat de modèle, à prendre avec prudence.</li>
+<li><strong>Le niveau de référence.</strong> Son poids relatif baisse en 7.2.4 parce que l'AVR 11 canaux a déjà des pré-sorties et que les deux caissons sont déjà comptés [S1v2 §5.4]. En 5.1 B + AVR neuf, il ajoute +120 % en éco, +74 % en médian et +26 % en ambitieux [S1v2 §5.2]. Pour le 7.2.4 B, l'estimation comparable de C4 est d'environ +1 930 € [C4 §5.3] ; l'écart avec les +988 € du modèle vient d'hypothèses différentes sur l'amplification, les caissons de base et les hauteurs [S1v2 §5.4]. Le chiffre est à prendre avec prudence.</li>
 <li><strong>Les leviers de détail sont mineurs</strong> (moins de 4 %) : finition peinture ou vinyle, mode de pose des hauteurs, sourcing hors UE ; le placage fait exception (+8 %).</li>
 <li><strong>Le levier « contreplaqué »</strong> porte sur du bouleau multiplis de négoce (≈ 60 €/m², ≈ 75 €/m² effectif avec les chutes : <strong>estimation</strong> ; 71-73 €/m² relevés en grande surface [C3 §4.2]). La base ambitieuse utilise un contreplaqué de feuillus, moins cher (43,6 €/m²) [S1v2 §1.4].</li>
 </ul>
